@@ -2,16 +2,19 @@ import { makeStyles } from "@mui/styles"
 
 export const useStyles = makeStyles({
   productImage: {
-    minWidth: "300px",
-    minHeight: "300px",
-    height: "100%",
-    width: "100%",
-    border: `1px solid #DFE7F5`,
-    borderRadius: 8,
-    objectFit: "fill"
+    objectFit: "contain",
+    objectPosition: "center",
+    padding: "12px",
+    boxSizing: "border-box"
   },
   image_container: {
-    position: "relative"
+    position: "relative",
+    width: "100%",
+    aspectRatio: "1 / 1",
+    overflow: "hidden",
+    border: "1px solid #DFE7F5",
+    borderRadius: 8,
+    backgroundColor: "#fff"
   },
   top_right: {
     position: "absolute",
@@ -27,7 +30,6 @@ export const useStyles = makeStyles({
     lineHeight: "40px",
     marginBottom: "40px"
   },
-
   SubHeading: {
     color: "#242424",
     fontSize: "16px",

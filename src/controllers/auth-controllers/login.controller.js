@@ -7,12 +7,13 @@ import StorageManager from "@local/storage/StorageManager"
 import { API_TOKEN, IS_LOGGED, LOGOUT_TOKEN } from "@local/storage/StorageKeys"
 import { UserState } from "@local/redux/dispatcher/UserState"
 import { useWishlistModel } from "@local/models/privateModels/wishlist.model"
+import { CookieKeys, CookieOptions } from "@local/constants/cookieKeys"
 
 const useLoginController = () => {
   const router = useRouter()
   const [showPassword, setShowPassword] = useState(false)
   const [showLoader, setShowLoader] = useState(false)
-  const cookies = useCookies(["auth-token"])
+  const [cookies, setCookie] = useCookies([CookieKeys.Auth])
 
   const model = useLoginModel()
   const WishlistModel = useWishlistModel()
@@ -29,8 +30,9 @@ const useLoginController = () => {
       const cartCount = response?.data?.cart_count
       UserState.cart_count(cartCount || 0)
       UserState.login(response.data)
-      // setCookie(CookieKeys.Auth, response.data.tokens, CookieOptions)
       const { refresh, access } = response.data.tokens
+      setCookie(CookieKeys.Auth, access, CookieOptions)
+      setCookie(CookieKeys.REFRESH_TOKEN, refresh, CookieOptions)
       StorageManager.put(IS_LOGGED, true)
       StorageManager.put(LOGOUT_TOKEN, refresh)
       StorageManager.put(API_TOKEN, access)

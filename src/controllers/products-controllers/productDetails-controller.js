@@ -42,29 +42,50 @@ const useProductDetailsController = () => {
   const wpm = useProductListing()
 
   const fetchProductDetails = async (ID) => {
-    const resp = await pdm.productDetail(ID)
-    if (resp.success) {
-      setLoading(false)
-      setProductDeatails(resp.data)
-      setPrice(resp.data.price)
-      setSizeList(resp.data.product_sizes)
-      setVariantList(resp.data.variants)
-      setCoverImage(resp.data.cover_image_url ? resp.data.cover_image_url : "")
-      setProductImage(resp.data.sub_images_url)
-      setWishlistId(resp.data.wishlist !== null ? resp.data.wishlist.id : "")
-      setWishlistFlag(resp.data.wishlist == null ? false : true)
-    } else {
-      if (resp.data.error) {
-        if (Array.isArray(resp.data.error.message) && resp.data.error.message.length > 0) {
-          Toast.error(resp.data.error.message[0])
-        }
-      } else {
-        Toast.error("error in fetching product details")
+    setLoading(true)
+    try {
+      const response = await fetch(`https://dummyjson.com/products/${ID}`)
+      if (!response.ok) {
+        throw new Error(`Product request failed with status ${response.status}`)
       }
-    }
-    setLoading(false)
-  }
 
+      const product = await response.json()
+      const images = product.images?.length ? product.images : [product.thumbnail].filter(Boolean)
+      const details = {
+        ...product,
+        id: product.id,
+        source: "dummyjson",
+        cover_image_url: images[0] || "",
+        sub_images_url: images,
+        product_sizes: [],
+        variants: [],
+        wishlist: null,
+        customer_reviews: {
+          rating: product.rating || 0,
+          reviews: product.reviews?.length || 0
+        },
+        product_type: product.category,
+        product_code: product.sku || `DJ-${product.id}`,
+        parent_category: product.category,
+        is_custom_product: false,
+        is_purchased: false
+      }
+
+      setProductDeatails(details)
+      setPrice(product.price || 0)
+      setSizeList([])
+      setVariantList([])
+      setCoverImage(details.cover_image_url)
+      setProductImage(images)
+      setWishlistId("")
+      setWishlistFlag(false)
+    } catch (error) {
+      console.error("Failed to fetch DummyJSON product details:", error)
+      Toast.error("Could not load this product. Please try again.")
+    } finally {
+      setLoading(false)
+    }
+  }
   const handleSizeChange = async (productId, size_id) => {
     setCartFlag(false)
     setsizeId(size_id)
@@ -229,6 +250,7 @@ const useProductDetailsController = () => {
     variantList,
     sizeList,
     coverImage,
+    setCoverImage,
     productImage,
     wishlist,
     wishlistId,

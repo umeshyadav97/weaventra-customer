@@ -17,7 +17,8 @@ function MyApp({ Component, pageProps }) {
   const currentTheme = createTheme(defaultTheme)
   const path = useRouter()
   const isPublic = path.pathname.includes("/auth/")
-  const isPrivate = path.pathname.includes("/user/")
+  const isProductDetails = path.pathname === "/user/productDetails/[id]"
+  const isPrivate = path.pathname.includes("/user/") && !isProductDetails
 
   const Wrapper = isPublic ? PublicLayout : isPrivate ? PrivateLayout : CommonLayout
 

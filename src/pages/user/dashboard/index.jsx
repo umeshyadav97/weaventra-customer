@@ -1,5 +1,5 @@
 import { getServerSideProps } from "@local/server/dashboard.server"
-import { Grid } from "@mui/material"
+import { Grid, Typography } from "@mui/material"
 import React, { useEffect } from "react"
 import { useStyles } from "@local/styles/indexStyles"
 import ProductCard from "@local/pages/public/productCard"
@@ -49,7 +49,7 @@ function Dashboard() {
     handleColorCheckBox,
     selectedSizeId,
     selectedColorId
-  } = useProductsConstroller()
+  } = productController
 
   useEffect(() => {
     productController.fetchProducts(
@@ -119,8 +119,15 @@ function Dashboard() {
           />
 
           {/*Product Listing */}
+                    <Grid item xs={12}>
+            <Typography sx={{ mb: 1, color: "text.secondary" }}>
+              {productController.productsLoading && productController.totalProducts === 0
+                ? "Loading products..."
+                : `Showing ${productController.productsData.length} of ${productController.totalProducts} products`}
+            </Typography>
+          </Grid>
           <InfiniteScroll
-            dataLength={productController?.productsData?.count || 0}
+            dataLength={productController.productsData.length}
             next={productController.fetchMoreProducts}
             hasMore={productController.hasMore}
             loader={<PaginationLoader />}

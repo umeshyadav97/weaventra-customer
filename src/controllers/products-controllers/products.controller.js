@@ -1,17 +1,56 @@
 import { Toast } from "@local/helpers/toasts/toastHelper"
-import { useFilterModel } from "@local/models/productsModels/filters.model"
 import { useProductListing } from "@local/models/productsModels/product-listing.model"
 import { useState } from "react"
 import { useWishlistModel } from "@local/models/privateModels/wishlist.model"
 import { UserState } from "@local/redux/dispatcher/UserState"
 
-const getResponseErrorMessage = (response) => {
-  const message = response?.data?.error?.message
-  return Array.isArray(message) ? message[0] : message
+const DUMMY_PRODUCTS_URL = "https://dummyjson.com/products"
+const DUMMY_PAGE_SIZE = 12
+
+const mapDummyProduct = (product) => ({
+  id: product.id,
+  url: product.images?.[0] || product.thumbnail,
+  title: product.title,
+  price: product.price,
+  wishlist: false,
+  is_custom_product: false,
+  offer_price: product.discountPercentage
+    ? (product.price * (1 - product.discountPercentage / 100)).toFixed(2)
+    : "",
+  category: product.category,
+  rating: product.rating,
+  thumbnail: product.thumbnail
+})
+
+const getDummyProducts = async ({ skip, category, sortValue }) => {
+  const endpoint = category && category !== "all"
+    ? `${DUMMY_PRODUCTS_URL}/category/${encodeURIComponent(category)}`
+    : DUMMY_PRODUCTS_URL
+  const params = new URLSearchParams({ limit: String(DUMMY_PAGE_SIZE), skip: String(skip) })
+  const sorting = {
+    2: ["price", "desc"],
+    3: ["price", "asc"],
+    4: ["id", "desc"],
+    5: ["rating", "desc"],
+    6: ["discountPercentage", "desc"]
+  }[sortValue]
+
+  if (sorting) {
+    params.set("sortBy", sorting[0])
+    params.set("order", sorting[1])
+  }
+
+  const response = await fetch(`${endpoint}?${params.toString()}`)
+  if (!response.ok) {
+    throw new Error(`DummyJSON request failed with status ${response.status}`)
+  }
+  return response.json()
 }
 
 const useProductsConstroller = () => {
   const [productsData, setProductsData] = useState([])
+  const [totalProducts, setTotalProducts] = useState(0)
+  const [productsLoading, setProductsLoading] = useState(false)
   const [nextPage, setNextPage] = useState("")
   const [hasMore, setHasMore] = useState(false)
   const [page, setPage] = useState(1)
@@ -41,90 +80,19 @@ const useProductsConstroller = () => {
     page: page,
     page_size: 12
   }
-  const model = useFilterModel()
-
   const productListing = useProductListing()
   const WishlistModel = useWishlistModel()
 
   const fetchCategory = async () => {
-    const resp = await model.category()
-    if (resp?.success) {
-      let resData1 = []
-      let resData = [
-        {
-          title: "All",
-          tab: "all",
-          id: "all"
-        }
-      ]
-      for (let i of resp.data) {
-        resData1.push({
-          value: i.id,
-          label: i.title
-        })
-        resData.push({
-          id: i.id,
-          title: i.title,
-          tab: i.id
-        })
-      }
-      setCategory(resData)
-      setActiveTab("all")
-    }
+    setCategory([{ title: "All", tab: "all", id: "all" }])
+    setActiveTab("all")
   }
 
-  const fetchSubCategory = async () => {
-    const resp = await model.subCategory(activeTab)
-    if (resp?.success) {
-      let resData = []
-      for (let i of resp.data) {
-        resData.push({
-          value: i.sub_category_id,
-          label: i.title
-        })
-      }
-      setSubCategory(resData)
-    } else {
-      const msg = getResponseErrorMessage(resp)
-      Toast.error(msg || `Error Fetching Sub Category. Please Refresh`)
-    }
-  }
+  const fetchSubCategory = async () => setSubCategory([])
 
-  const fetchSizes = async () => {
-    const resp = await model.sizes(activeTab)
-    if (resp?.success) {
-      let resData = []
-      for (let i of resp.data) {
-        resData.push({
-          value: i.id,
-          label: i.title
-        })
-      }
-      setSizeList(resData)
-    } else {
-      const msg = getResponseErrorMessage(resp)
-      Toast.error(msg || `Error Fetching Sub Category. Please Refresh`)
-    }
-  }
+  const fetchSizes = async () => setSizeList([])
 
-  const fetchColors = async () => {
-    const resp = await model.colors(activeTab)
-    if (resp?.success) {
-      let resData = []
-      for (let i of resp.data.results) {
-        resData.push({
-          value: i.id,
-          label: i.name,
-          hexcode: i.hex_code
-        })
-      }
-      setColor(resData)
-    } else {
-      const msg = getResponseErrorMessage(resp)
-      Toast.error(msg || `Error Fetching Sub Category. Please Refresh`)
-    }
-  }
-
+  const fetchColors = async () => setColor([])
   const changeTab = (value) => {
     if (value) {
       handleClear()
@@ -232,83 +200,52 @@ const useProductsConstroller = () => {
   {
     /*fetch products for first page */
   }
-  const fetchProducts = async (Filter, subCategoryId, sizeId, colorId, sortValue, activeTab) => {
-    const resp = await productListing.products(
-      Filter,
-      subCategoryId,
-      sizeId,
-      colorId,
-      sortValue,
-      activeTab
-    )
-    if (resp?.success) {
-      let resData = []
+  const fetchProducts = async (Filter, subCategoryId, sizeId, colorId, selectedSortValue, selectedCategory) => {
+    setProductsLoading(true)
+    try {
+      const response = await getDummyProducts({
+        skip: 0,
+        category: selectedCategory || activeTab,
+        sortValue: selectedSortValue ?? sortValue
+      })
+      const products = response.products.map(mapDummyProduct)
+      setProductsData(products)
+      setTotalProducts(response.total)
       setPage(1)
-      for (let i of resp.data.results) {
-        resData.push({
-          id: i.product_id,
-          url: i.cover_image_url,
-          title: i.title,
-          price: i.price,
-          wishlist: i.wishlist,
-          is_custom_product: i.is_custom_product,
-          offer_price: i.offer ? i.offer.offer_price : "",
-          category: i.category ? i.category : "",
-          rating: i.rating,
-          thumbnail: i.p_thumbnail
-        })
-      }
-      if (resp.data.next == null) {
-        setHasMore(false)
-      } else if (resp.data.next !== null) {
-        setHasMore(true)
-      }
-      if (resData.length === resp.data.count) {
-        setHasMore(false)
-      }
-      setNextPage(resp.data.next ? resp.data.next : "")
-      setProductsData(resData)
+      setNextPage(String(products.length))
+      setHasMore(products.length < response.total)
+    } catch (error) {
+      console.error("Failed to fetch DummyJSON products:", error)
+      setProductsData([])
+      setTotalProducts(0)
+      setHasMore(false)
+    } finally {
+      setProductsLoading(false)
     }
   }
-
   {
     /*fetch products for next page */
   }
-  const fetchMoreProducts = async (
-    Filter,
-    subCategoryId,
-    sizeId,
-    colorId,
-    sortValue,
-    activeTab
-  ) => {
-    const resp = await productListing.MoreProducts(
-      Filter,
-      subCategoryId,
-      sizeId,
-      colorId,
-      sortValue,
-      activeTab
-    )
-    let resData = []
-    setPage(page + 1)
-    for (let i of resp.data.results) {
-      resData.push({
-        id: i.product_id,
-        url: i.cover_image_url,
-        title: i.title,
-        price: i.price,
-        wishlist: i.wishlist,
-        is_custom_product: i.is_custom_product,
-        offer_price: i.offer ? i.offer.offer_price : "",
-        category: i.category ? i.category : "",
-        rating: i.rating,
-        thumbnail: i.p_thumbnail
-      })
-    }
-    setProductsData([...productsData, ...resData])
-  }
+  const fetchMoreProducts = async () => {
+    if (productsLoading || !hasMore || productsData.length >= totalProducts) return
 
+    setProductsLoading(true)
+    const skip = productsData.length
+    try {
+      const response = await getDummyProducts({ skip, category: activeTab, sortValue })
+      const products = response.products.map(mapDummyProduct)
+      setProductsData((currentProducts) => [...currentProducts, ...products])
+      setTotalProducts(response.total)
+      setPage((currentPage) => currentPage + 1)
+      setNextPage(String(skip + products.length))
+      setHasMore(skip + products.length < response.total)
+    } catch (error) {
+      console.error("Failed to fetch more DummyJSON products:", error)
+      setHasMore(false)
+    } finally {
+      setProductsLoading(false)
+    }
+  }
   const addWishlist = async (ID, e) => {
     e?.stopPropagation()
     const response = await productListing.changeWishList(ID)
@@ -360,6 +297,8 @@ const useProductsConstroller = () => {
     fetchProducts,
     fetchMoreProducts,
     productsData,
+    totalProducts,
+    productsLoading,
     nextPage,
     hasMore,
     addWishlist,

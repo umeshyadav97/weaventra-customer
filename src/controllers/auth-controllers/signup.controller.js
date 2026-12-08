@@ -13,7 +13,7 @@ export const useSignupController = () => {
   const [showPassword, setShowPassword] = useState(false)
   const [showConfirmPassword, setshowConfirmPassword] = useState(false)
   const [showLoader, setShowLoader] = useState(false)
-  const [cookies, setCookie] = useCookies(["auth-token"])
+  const [cookies, setCookie] = useCookies([CookieKeys.Auth])
   const userSession = useUserSession()
 
   const router = useRouter()
@@ -39,10 +39,11 @@ export const useSignupController = () => {
     setShowLoader(false)
     if (response.success) {
       UserState.login(response.data)
-      setCookie(CookieKeys.Auth, response.data.tokens, CookieOptions)
-      userSession.setSession(response.data)
-      localStorage.setItem("social_signup", response.data.social_signup)
       const { refresh, access } = response.data.tokens
+      setCookie(CookieKeys.Auth, access, CookieOptions)
+      setCookie(CookieKeys.REFRESH_TOKEN, refresh, CookieOptions)
+      userSession.setSession({ access_token: access, refresh_token: refresh })
+      localStorage.setItem("social_signup", response.data.social_signup)
       StorageManager.put(IS_LOGGED, true)
       StorageManager.put(LOGOUT_TOKEN, refresh)
       StorageManager.put(API_TOKEN, access)

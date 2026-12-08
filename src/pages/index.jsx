@@ -1,5 +1,5 @@
 // import { useTheme } from "@emotion/react"
-import { Grid } from "@mui/material"
+import { Grid, Typography } from "@mui/material"
 import React, { useEffect } from "react"
 import { useStyles } from "@local/styles/indexStyles"
 import ProductCard from "./public/productCard"
@@ -12,7 +12,6 @@ import PrimaryHeader from "@local/components/primaryHeader"
 
 function Index() {
   const styles = useStyles()
-
   const productController = useProductsConstroller()
   const {
     Filter,
@@ -52,7 +51,7 @@ function Index() {
     handleColorCheckBox,
     selectedSizeId,
     selectedColorId
-  } = useProductsConstroller()
+  } = productController
 
   useEffect(() => {
     productController.fetchProducts(
@@ -65,9 +64,7 @@ function Index() {
     )
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
-    // eslint-disable-next-line react-hooks/exhaustive-deps
     Price_list?.[0],
-    // eslint-disable-next-line react-hooks/exhaustive-deps
     Price_list?.[1],
     selectedSubCategoryId,
     selectedSubCategorylist,
@@ -122,9 +119,15 @@ function Index() {
             handleSizeCheckBox={handleSizeCheckBox}
             handleColorCheckBox={handleColorCheckBox}
           />
-          {/*Product Listing */}
+          <Grid item xs={12}>
+            <Typography sx={{ mb: 1, color: "text.secondary" }}>
+              {productController.productsLoading && productController.totalProducts === 0
+                ? "Loading products..."
+                : `Showing ${productController.productsData.length} of ${productController.totalProducts} products`}
+            </Typography>
+          </Grid>
           <InfiniteScroll
-            dataLength={productController?.productsData?.count || 0}
+            dataLength={productController.productsData.length}
             next={productController.fetchMoreProducts}
             hasMore={productController.hasMore}
             loader={<PaginationLoader />}
@@ -135,14 +138,13 @@ function Index() {
               alignItems="center"
               sx={{ width: "100% !important" }}
               style={{ marginInline: "auto" }}>
-              {productController?.productsData?.map((product, index) => (
-                <Grid item xs={12} md={4} lg={3} xl={3} sm={6} key={index}>
+              {productController.productsData.map((product, index) => (
+                <Grid item xs={12} md={4} lg={3} xl={3} sm={6} key={product.id || index}>
                   <ProductCard
-                    key={index}
                     data={product}
-                    addWishlist={(e) => productController.addWishlist(product?.id, e)}
-                    removeWishlist={(e) =>
-                      productController.removeWishlist(product?.wishlist?.id, e)
+                    addWishlist={(event) => productController.addWishlist(product.id, event)}
+                    removeWishlist={(event) =>
+                      productController.removeWishlist(product.wishlist?.id, event)
                     }
                   />
                 </Grid>

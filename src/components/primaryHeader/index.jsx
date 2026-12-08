@@ -81,7 +81,9 @@ function PrimaryHeader(props) {
     if (isSocialLogged === "false") {
       setPasswordFlag(true)
     }
-    wishListController?.fetchWishlistProduct()
+    if (isLoggedIn) {
+      wishListController?.fetchWishlistProduct()
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 

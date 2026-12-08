@@ -1,5 +1,5 @@
 import useProductDetailsController from "@local/controllers/products-controllers/productDetails-controller"
-import { Box, Breadcrumbs, Button, Divider, Grid, Rating, Typography } from "@mui/material"
+import { Box, Breadcrumbs, Button, Divider, Grid, Rating, Skeleton, Typography } from "@mui/material"
 import React, { useEffect } from "react"
 import { useStyles } from "@local/styles/Products/productDetails"
 import InputFieldHeading from "@local/components/InputFieldHeading"
@@ -13,14 +13,17 @@ import PlaceholderImage from "@local/assets/images/image/PlaceHolder.png"
 import cartIcon from "@local/assets/images/icons/cart-unselected.svg"
 import SizeChart from "@local/components/productsComponents/sizeChart"
 import SimilarProductCarousal from "@local/components/productsComponents/SimilarProductCarousal"
-import { useRouter } from "next/navigation"
+import { useRouter } from "next/router"
 import AverageRating from "@local/components/productsComponents/averageRating"
+import PrimaryHeader from "@local/components/primaryHeader"
 
 const ProductDetails = () => {
   const {
     fetchProductDetails,
+    loading,
     productDetails,
     coverImage,
+    setCoverImage,
     // productImage,
     price,
     sizeList,
@@ -90,24 +93,167 @@ const ProductDetails = () => {
   }, [])
 
   useEffect(() => {
-    checkItemExistInCart(variantId, sizeId)
+    if (!loading && productDetails.source !== "dummyjson") checkItemExistInCart(variantId, sizeId)
     //eslint-disable-next-line
-  }, [variantId, sizeId])
+  }, [variantId, sizeId, loading, productDetails.source])
 
   useEffect(() => {
-    if (addedToWishList && product && isLoggedIn) {
+    if (!loading && productDetails.source !== "dummyjson" && addedToWishList && product && isLoggedIn) {
       if (!wishlist) handleChangewishList(product)
     }
     //eslint-disable-next-line
-  }, [product, isLoggedIn, wishlist])
+  }, [product, isLoggedIn, wishlist, loading, productDetails.source])
 
   useEffect(() => {
-    if (addedToCart && isLoggedIn && itemExist === false && sizeId && variantId && colourId) {
+    if (!loading && productDetails.source !== "dummyjson" && addedToCart && isLoggedIn && itemExist === false && sizeId && variantId && colourId) {
       handleSaveToCart()
     }
     //eslint-disable-next-line
-  }, [variantId, colourId, sizeId, itemExist, isLoggedIn])
+  }, [variantId, colourId, sizeId, itemExist, isLoggedIn, loading, productDetails.source])
 
+  if (loading) {
+    return (
+      <Box role="status" aria-label="Loading product details" sx={{ maxWidth: 1440, mx: "auto", px: { xs: 2, md: 4 }, pb: 6 }}>
+        <PrimaryHeader title="Weaventra Seller" />
+        <Skeleton animation="wave" width={180} height={24} sx={{ mt: 3, mb: 2 }} />
+        <Grid container spacing={{ xs: 3, md: 5 }}>
+          <Grid item xs={12} md={6}>
+            <Skeleton
+              animation="wave"
+              variant="rounded"
+              sx={{ width: "100%", aspectRatio: "1 / 1", borderRadius: 2 }}
+            />
+            <Grid container spacing={1} sx={{ mt: 1 }}>
+              {[0, 1, 2, 3].map((item) => (
+                <Grid item xs={3} key={item}>
+                  <Skeleton animation="wave" variant="rounded" sx={{ aspectRatio: "1 / 1", borderRadius: 1 }} />
+                </Grid>
+              ))}
+            </Grid>
+          </Grid>
+          <Grid item xs={12} md={6}>
+            <Skeleton animation="wave" width="78%" height={48} />
+            <Skeleton animation="wave" width={220} height={32} sx={{ mt: 1 }} />
+            <Skeleton animation="wave" width={110} height={44} sx={{ mt: 2, mb: 2 }} />
+            <Skeleton animation="wave" width="100%" height={24} />
+            <Skeleton animation="wave" width="94%" height={24} />
+            <Skeleton animation="wave" width="72%" height={24} sx={{ mb: 3 }} />
+            <Divider sx={{ mb: 2 }} />
+            <Grid container spacing={2}>
+              {[0, 1, 2, 3].map((item) => (
+                <Grid item xs={6} key={item}>
+                  <Skeleton animation="wave" width="55%" height={22} />
+                  <Skeleton animation="wave" width="78%" height={26} />
+                </Grid>
+              ))}
+            </Grid>
+          </Grid>
+        </Grid>
+      </Box>
+    )
+  }
+  if (!productDetails.source) {
+    return <Box sx={{ p: 4 }}>Could not load product details.</Box>
+  }
+
+  if (productDetails.source === "dummyjson") {
+    return (
+      <Box className={classes.root}>
+        <PrimaryHeader title="Weaventra Seller" />
+        <Breadcrumbs aria-label="breadcrumb" sx={{ mt: 2 }}>
+          <Typography className={classes.Link} onClick={() => router.push("/")}>
+            Home
+          </Typography>
+          <Typography className={classes.Link}>{productDetails.title}</Typography>
+        </Breadcrumbs>
+        <Grid container spacing={4} sx={{ mt: 1 }}>
+          <Grid item xs={12} md={6}>
+            <Box className={classes.Image} sx={{ position: "relative", overflow: "hidden" }}>
+              <img
+                src={coverImage || PlaceholderImage}
+                alt={productDetails.title}
+                className={classes.SRC}
+                style={{ objectFit: "contain", padding: "16px" }}
+              />
+            </Box>
+            <Grid container spacing={1}>
+              {productDetails.sub_images_url?.map((image, index) => (
+                <Grid item xs={3} key={`${image}-${index}`}>
+                  <Box
+                    onClick={() => setCoverImage(image)}
+                    sx={{
+                      aspectRatio: "1 / 1",
+                      border: "1px solid #DFE7F5",
+                      borderRadius: 1,
+                      cursor: "pointer",
+                      overflow: "hidden"
+                    }}>
+                    <img
+                      src={image}
+                      alt={`${productDetails.title} image ${index + 1}`}
+                      style={{ width: "100%", height: "100%", objectFit: "contain" }}
+                    />
+                  </Box>
+                </Grid>
+              ))}
+            </Grid>
+          </Grid>
+          <Grid item xs={12} md={6}>
+            <Typography variant="h4" sx={{ mb: 1 }}>
+              {productDetails.title}
+            </Typography>
+            <Grid container alignItems="center" spacing={1} sx={{ mb: 2 }}>
+              <Grid item>
+                <Rating value={Number(productDetails.rating) || 0} precision={0.1} readOnly />
+              </Grid>
+              <Grid item>
+                <Typography variant="body2">
+                  {productDetails.rating} ({productDetails.reviews?.length || 0} reviews)
+                </Typography>
+              </Grid>
+            </Grid>
+            <Typography variant="h5" sx={{ mb: 2 }}>
+              ${productDetails.price}
+            </Typography>
+            <Typography sx={{ mb: 3 }}>{productDetails.description}</Typography>
+            <Divider sx={{ mb: 2 }} />
+            <Grid container spacing={2}>
+              <Grid item xs={6}>
+                <Typography className={classes.Heading}>Brand</Typography>
+                <Typography className={classes.SubHeading}>{productDetails.brand || "—"}</Typography>
+              </Grid>
+              <Grid item xs={6}>
+                <Typography className={classes.Heading}>Category</Typography>
+                <Typography className={classes.SubHeading} sx={{ textTransform: "capitalize" }}>
+                  {productDetails.category}
+                </Typography>
+              </Grid>
+              <Grid item xs={6}>
+                <Typography className={classes.Heading}>Availability</Typography>
+                <Typography className={classes.SubHeading}>
+                  {productDetails.stock > 0 ? `${productDetails.stock} in stock` : "Out of stock"}
+                </Typography>
+              </Grid>
+              <Grid item xs={6}>
+                <Typography className={classes.Heading}>Discount</Typography>
+                <Typography className={classes.SubHeading}>
+                  {productDetails.discountPercentage}%
+                </Typography>
+              </Grid>
+              {productDetails.tags?.length > 0 && (
+                <Grid item xs={12}>
+                  <Typography className={classes.Heading}>Tags</Typography>
+                  <Typography className={classes.SubHeading}>
+                    {productDetails.tags.join(", ")}
+                  </Typography>
+                </Grid>
+              )}
+            </Grid>
+          </Grid>
+        </Grid>
+      </Box>
+    )
+  }
   return (
     <React.Fragment>
       <Box className={classes.root}>
