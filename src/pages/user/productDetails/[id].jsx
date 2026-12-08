@@ -1,0 +1,484 @@
+import useProductDetailsController from "@local/controllers/products-controllers/productDetails-controller"
+import { Box, Breadcrumbs, Button, Divider, Grid, Rating, Typography } from "@mui/material"
+import React, { useEffect } from "react"
+import { useStyles } from "@local/styles/Products/productDetails"
+import InputFieldHeading from "@local/components/InputFieldHeading"
+import { ArrowBackIos, ArrowForwardIos, CheckCircleOutlineRounded } from "@mui/icons-material"
+import { capitalizeStr } from "@local/helpers/textUtils"
+import Wishlisted from "@local/assets/images/icons/WishlistSelected.svg"
+import Wishlist from "@local/assets/images/icons/WishlistIcon.svg"
+import Image from "next/image"
+import ItemsCarousel from "react-items-carousel"
+import PlaceholderImage from "@local/assets/images/image/PlaceHolder.png"
+import cartIcon from "@local/assets/images/icons/cart-unselected.svg"
+import SizeChart from "@local/components/productsComponents/sizeChart"
+import SimilarProductCarousal from "@local/components/productsComponents/SimilarProductCarousal"
+import { useRouter } from "next/navigation"
+import AverageRating from "@local/components/productsComponents/averageRating"
+
+const ProductDetails = () => {
+  const {
+    fetchProductDetails,
+    productDetails,
+    coverImage,
+    // productImage,
+    price,
+    sizeList,
+    handleSizeChange,
+    sizeId,
+    variantList,
+    handleVariantChange,
+    variantId,
+    cartFlag,
+    itemExist,
+    sizeFlag,
+    colorFlag,
+    isClicked,
+    handleSaveToCart,
+    handleChangewishList,
+    wishlist,
+    addedToCart,
+    setSizeFlag,
+    setColorFlag,
+    setsizeId,
+    setvariantId,
+    setColourId,
+    setQuantity,
+    setAddedToCart,
+    setAddedToWishlist,
+    setProduct,
+    addedToWishList,
+    product,
+    isLoggedIn,
+    colourId,
+    setActiveItemCoverIndex,
+    activeItemCoverIndex,
+    handleChangeVariantCaraosalImage,
+    setActiveItemVariantIndex,
+    activeItemVariantIndex,
+    checkItemExistInCart
+  } = useProductDetailsController()
+  const classes = useStyles()
+  const router = useRouter()
+
+  useEffect(() => {
+    fetchProductDetails(window.location.pathname.split("/")[3])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  useEffect(() => {
+    setSizeFlag(sizeId ? true : false)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [sizeId])
+
+  useEffect(() => {
+    setColorFlag(variantId ? true : false)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [variantId])
+
+  useEffect(() => {
+    localStorage.removeItem("path_name")
+    let size = localStorage.getItem("size_id") ? localStorage.getItem("size_id") : ""
+    setsizeId(size)
+    setvariantId(localStorage.getItem("variant_id") ? localStorage.getItem("variant_id") : "")
+    setColourId(localStorage.getItem("colour_id") ? localStorage.getItem("colour_id") : "")
+    setQuantity(localStorage.getItem("quantity") ? localStorage.getItem("quantity") : 1)
+    setAddedToCart(localStorage.getItem("cart_added") ? localStorage.getItem("cart_added") : false)
+    setAddedToWishlist(localStorage.getItem("wislist_added") ? true : false)
+    setProduct(localStorage.getItem("product_id") ? localStorage.getItem("product_id") : "")
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  useEffect(() => {
+    checkItemExistInCart(variantId, sizeId)
+    //eslint-disable-next-line
+  }, [variantId, sizeId])
+
+  useEffect(() => {
+    if (addedToWishList && product && isLoggedIn) {
+      if (!wishlist) handleChangewishList(product)
+    }
+    //eslint-disable-next-line
+  }, [product, isLoggedIn, wishlist])
+
+  useEffect(() => {
+    if (addedToCart && isLoggedIn && itemExist === false && sizeId && variantId && colourId) {
+      handleSaveToCart()
+    }
+    //eslint-disable-next-line
+  }, [variantId, colourId, sizeId, itemExist, isLoggedIn])
+
+  return (
+    <React.Fragment>
+      <Box className={classes.root}>
+        <Breadcrumbs aria-label="breadcrumb">
+          <Grid color="inherit" onClick={() => router.push("/user/dashboard")}>
+            <Typography className={classes.Link}>Home</Typography>
+          </Grid>
+          <Grid color="inherit">
+            <Typography className={classes.Link}>{productDetails.title}</Typography>
+          </Grid>
+        </Breadcrumbs>
+        <br />
+        <Grid container spacing={4}>
+          <Grid item xs={12} sm={6}>
+            <Grid container>
+              <Grid item xs={12} lg={11} xl={10}>
+                <ItemsCarousel
+                  requestToChangeActive={setActiveItemCoverIndex}
+                  activeItemIndex={activeItemCoverIndex}
+                  numberOfCards={1}
+                  infiniteLoop="true"
+                  leftChevron={<ArrowBackIos fontSize="large" style={{ marginRight: "-15px" }} />}
+                  rightChevron={<ArrowForwardIos fontSize="large" />}
+                  outsideChevron
+                  chevronWidth={30}>
+                  <div className={classes.Image}>
+                    <img
+                      src={coverImage ? coverImage : PlaceholderImage}
+                      alt="cover"
+                      className={classes.SRC}
+                    />
+                  </div>
+                  {/* Future use */}
+                  {/* {productImage?.length > 0 &&
+                    productImage?.map((coverImage, index) =>
+                      coverImage !== null ? (
+                        <div key={index} className={classes.Image}>
+                          <Image
+                            className={classes.SRC}
+                            src={coverImage ? coverImage : PlaceholderImage}
+                            alt="cover"
+                            height={300}
+                            width={300}
+                            style={{
+                              borderRadius: "8px",
+                            }}
+                          />
+                        </div>
+                      ) : (
+                        ""
+                      )
+                    )} */}
+                </ItemsCarousel>
+              </Grid>
+              <Grid item xs={12} sm={12} md={12} lg={11} xl={10}>
+                <ItemsCarousel
+                  requestToChangeActive={setActiveItemVariantIndex}
+                  activeItemIndex={activeItemVariantIndex}
+                  numberOfCards={2}
+                  infiniteLoop="true"
+                  leftChevron={<ArrowBackIos fontSize="large" style={{ marginRight: "-15px" }} />}
+                  rightChevron={<ArrowForwardIos fontSize="large" />}
+                  outsideChevron
+                  chevronWidth={35}>
+                  {productDetails.variants
+                    ? productDetails.variants.length > 1
+                      ? productDetails.variants.map((variantImage, index) => (
+                          <div
+                            key={index}
+                            onClick={() => handleChangeVariantCaraosalImage(variantImage)}
+                            className={classes.detailImage}>
+                            <img
+                              src={variantImage?.cover_image_url || PlaceholderImage}
+                              alt="variant"
+                              className={classes.SRC}
+                            />
+                          </div>
+                        ))
+                      : ""
+                    : ""}
+                </ItemsCarousel>
+              </Grid>
+            </Grid>
+          </Grid>
+          <Grid item xs={12} sm={6} md={6} lg={6} xl={6}>
+            <Grid container direction="column" mt={3}>
+              <Grid item>
+                <Typography variant="heading1">{capitalizeStr(productDetails.title)}</Typography>
+              </Grid>
+              {productDetails.customer_reviews ? (
+                productDetails.customer_reviews.reviews !== 0 ? (
+                  <Grid container style={{ marginBottom: "20px" }}>
+                    <div>
+                      <Rating
+                        name="read-only"
+                        value={productDetails.customer_reviews.rating}
+                        readOnly
+                        precision={0.5}
+                      />
+                    </div>
+                    <div
+                      style={{
+                        borderRight: "1px solid #FC68A2",
+                        marginRight: "22px",
+                        marginLeft: "22px"
+                      }}></div>
+                    <div>
+                      <span style={{ color: "#FC68A2", fontSize: "16px" }}>
+                        {productDetails.customer_reviews.reviews} Review
+                      </span>
+                    </div>
+                  </Grid>
+                ) : (
+                  ""
+                )
+              ) : (
+                ""
+              )}
+              <div>
+                <span
+                  style={{
+                    textTransform: "capitalize",
+                    fontSize: "24px",
+                    fontWeight: 600,
+                    marginBottom: "8px"
+                  }}>
+                  $ {price}
+                </span>
+              </div>
+              <Grid container spacing={2}>
+                <Grid item xs={4} sm={4} md={3}>
+                  <InputFieldHeading label={"Select Size"} />
+                </Grid>
+                <Grid item xs={6}>
+                  <SizeChart product_id={productDetails?.id} />
+                </Grid>
+              </Grid>
+              <Grid container spacing={2}>
+                {sizeList ? (
+                  sizeList.length ? (
+                    sizeList.map((size, index) => (
+                      <Grid Item key={index}>
+                        <div
+                          onClick={() => handleSizeChange(productDetails.id, size.size_id)}
+                          style={{
+                            height: "60px",
+                            width: "60px",
+                            borderRadius: "28px",
+                            backgroundColor: sizeId === size.size_id ? "#FC68A2" : "#F4F7FD",
+                            marginTop: "20px",
+                            marginLeft: "10px",
+                            cursor: "pointer",
+                            textAlign: "center"
+                          }}>
+                          <span
+                            style={{
+                              position: "relative",
+                              top: "30%",
+                              fontSize: "16px",
+                              fontWeight: 600,
+                              textTransform: "capitalize",
+                              color: sizeId === size.size_id ? "#FFFFFF" : "#242424"
+                            }}>
+                            {size.title.substring(0, 3)}
+                          </span>
+                        </div>
+                      </Grid>
+                    ))
+                  ) : (
+                    <Grid item>
+                      <span style={{ fontSize: "14px" }}>No Size Available</span>
+                    </Grid>
+                  )
+                ) : (
+                  <Grid item>
+                    <span style={{ fontSize: "14px" }}>No Size Available</span>
+                  </Grid>
+                )}
+              </Grid>
+              <Grid item>
+                <InputFieldHeading label="Select Color " />
+              </Grid>
+              <Grid container spacing={3}>
+                {variantList ? (
+                  variantList.length ? (
+                    <div
+                      style={{
+                        display: "flex",
+                        borderRadius: "24px",
+                        marginTop: "20px",
+                        marginLeft: "16px",
+                        cursor: "pointer",
+                        border: "1.4px solid #DFE7F5 "
+                      }}>
+                      {variantList.map((variantsColour, index) => (
+                        <Grid item key={index}>
+                          <div
+                            title={variantsColour.variant_colour.name}
+                            onClick={() =>
+                              handleVariantChange(
+                                productDetails.id,
+                                variantsColour.id,
+                                variantsColour.variant_colour.id,
+                                variantsColour.cover_image_url,
+                                variantsColour.variant_images
+                              )
+                            }
+                            style={{
+                              height: "42px",
+                              width: "42px",
+                              borderRadius: "28px",
+                              backgroundColor: `${variantsColour.variant_colour.hex_code}`,
+                              margin: "3px 12px 3px 12px",
+                              cursor: "pointer"
+                            }}>
+                            {variantsColour.id === variantId ? (
+                              <CheckCircleOutlineRounded
+                                style={{
+                                  fontSize: "xx-large",
+                                  color: "#FFFFFF",
+                                  marginTop: "5px",
+                                  marginLeft: "5px"
+                                }}
+                              />
+                            ) : (
+                              ""
+                            )}
+                          </div>
+                        </Grid>
+                      ))}
+                    </div>
+                  ) : (
+                    <Grid item>
+                      <span style={{ fontSize: "14px" }}>No Variant Available</span>
+                    </Grid>
+                  )
+                ) : (
+                  <Grid item>
+                    <span style={{ fontSize: "14px" }}>No Variant Available</span>
+                  </Grid>
+                )}
+              </Grid>
+
+              <Grid container spacing={2} mt={1} mb={2}>
+                <Grid item xs={12} sm={12} md={6} lg={6}>
+                  {cartFlag === true || itemExist === true ? (
+                    <Button
+                      variant="contained"
+                      color="primary"
+                      style={{ height: 52 }}
+                      fullWidth
+                      startIcon={<Image alt="cart" src={cartIcon} />}
+                      onClick={() => router.push("/user/cart")}>
+                      Go To Cart
+                    </Button>
+                  ) : (
+                    <Button
+                      disabled={sizeFlag && colorFlag && !isClicked ? false : true}
+                      variant="contained"
+                      color="primary"
+                      style={{ height: 52 }}
+                      fullWidth
+                      startIcon={<Image alt="cart" src={cartIcon} />}
+                      onClick={sizeFlag && colorFlag ? () => handleSaveToCart() : null}>
+                      Add To Cart
+                    </Button>
+                  )}
+                </Grid>
+                <Grid item xs={12} sm={12} md={6} lg={6}>
+                  <Button
+                    onClick={() => handleChangewishList(productDetails.id)}
+                    startIcon={<Image alt="wishlist" src={wishlist ? Wishlisted : Wishlist} />}
+                    variant="outlined"
+                    size="large"
+                    fullWidth
+                    color="secondary"
+                    style={{ height: "52px", borderRadius: "8px" }}>
+                    {wishlist ? "Remove from Wishlist" : "Add To wishlist"}
+                  </Button>
+                </Grid>
+              </Grid>
+
+              <Divider />
+              <Grid container justifyContent="space-between" mb={3}>
+                <Grid item xs={12} md={6} mt={2}>
+                  <Typography
+                    className={classes.header}
+                    style={{
+                      fontSize: "24px",
+                      fontWeight: 600
+                    }}>
+                    Product Detail
+                  </Typography>
+                </Grid>
+              </Grid>
+              <Grid item mb={2}>
+                <Typography className={classes.Heading}>Product Details</Typography>
+                <Typography className={classes.SubHeading}>{productDetails.description}</Typography>
+              </Grid>
+              <Grid container style={{ marginBottom: "23.5px" }} spacing={2}>
+                <Grid item xs={6}>
+                  <Typography className={classes.Heading}>Product Type</Typography>
+                  <Typography className={classes.SubHeading}>
+                    {productDetails.product_type}
+                  </Typography>
+                </Grid>
+                {productDetails.tags ? (
+                  <Grid item xs={12} md={6}>
+                    <Typography className={classes.Heading}>Product Tags</Typography>
+                    <Typography className={classes.SubHeading}>
+                      {productDetails.tags.join(", ")}
+                    </Typography>
+                  </Grid>
+                ) : (
+                  ""
+                )}
+              </Grid>
+              <Divider />
+              <Grid container mt={1} spacing={2}>
+                <Grid item xs={12} md={6}>
+                  <Grid container spacing={1}>
+                    <Grid item>
+                      <span className={classes.Heading}>Product Id:</span>
+                    </Grid>
+                    <Grid item>
+                      <span className={classes.Heading}>
+                        {productDetails.product_code ? productDetails.product_code : "N/A"}
+                      </span>
+                    </Grid>
+                  </Grid>
+                </Grid>
+                <Grid item xs={12} md={6}>
+                  <Typography className={classes.Heading}>Product Category</Typography>
+                  <Grid
+                    className={classes.Cat_Link}
+                    onClick={() =>
+                      router.push({
+                        pathname: `/user/productDetails/category`,
+                        query: {
+                          cat_name: productDetails.category,
+                          cat_id: productDetails.parent_category
+                        }
+                      })
+                    }>
+                    <Typography className={classes.Link_text}>{productDetails.category}</Typography>
+                  </Grid>
+                </Grid>
+              </Grid>
+
+              <br />
+              <br />
+            </Grid>
+          </Grid>
+        </Grid>
+        <SimilarProductCarousal
+          product_id={productDetails?.id}
+          history={router}
+          parentCategoryId={productDetails?.parent_category}
+          parentCategoryTitle={productDetails.category}
+        />
+        {productDetails?.id && (
+          <AverageRating
+            product_id={productDetails?.id}
+            productTitle={productDetails.title}
+            is_purchased={productDetails.is_purchased}
+            fetchProductDetails={fetchProductDetails}
+          />
+        )}
+      </Box>
+    </React.Fragment>
+  )
+}
+
+export default ProductDetails

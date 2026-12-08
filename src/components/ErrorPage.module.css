@@ -1,0 +1,66 @@
+.container {
+  padding: 50px 30px 178px 150px;
+  max-width: 1440px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.error_img {
+  width: 100%;
+  max-width: 608px;
+}
+
+.first_line {
+  text-align: center;
+}
+
+.code {
+  font-family: Inter SemiBold !important;
+  font-size: 100px !important;
+  line-height: 121px;
+}
+
+.second_line {
+  text-align: center;
+  margin-top: 36px;
+}
+
+.header {
+  font-family: Inter SemiBold;
+}
+
+.side_header {
+  font-family: Inter SemiBold;
+  font-size: 18px;
+}
+
+.third_line {
+  text-align: center;
+  margin-top: 16px;
+}
+
+.content {
+  font-family: Inter Regular;
+  font-size: 18px;
+}
+
+.fourth_line {
+  text-align: center;
+  margin-top: 42px;
+}
+
+.shop_now_btn {
+  border: 1px solid #fc68a2;
+  background-color: #fc68a2;
+  color: white;
+  max-height: "35px";
+  width: "120px";
+  font-size: "14px";
+  padding: "10px 8px";
+}
+
+.shop_now_btn:hover {
+  background-color: #fc68a2;
+  color: white;
+  box-shadow: 0 0 15px 0 rgba(0, 0, 0, 0.22);
+}
