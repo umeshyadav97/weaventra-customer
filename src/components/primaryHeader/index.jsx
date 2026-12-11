@@ -1,5 +1,5 @@
 import MenuIcon from "@mui/icons-material/Menu"
-import { Button, Grid, ListItemIcon, Menu, MenuItem } from "@mui/material"
+import { Badge, Button, Grid, ListItemIcon, Menu, MenuItem } from "@mui/material"
 import Box from "@mui/material/Box"
 import CssBaseline from "@mui/material/CssBaseline"
 import Divider from "@mui/material/Divider"
@@ -17,7 +17,7 @@ import { DashboardMenus, LoginMenu } from "@local/constants/dashboardMenu"
 import { useRouter } from "next/router"
 import Image from "next/image"
 import StorageManager from "@local/storage/StorageManager"
-import { IS_LOGGED } from "@local/storage/StorageKeys"
+import { IS_DEMO_LOGIN, IS_LOGGED } from "@local/storage/StorageKeys"
 import CartUpdated from "@local/assets/images/icons/CartUpdated.svg"
 import accountIcon from "@local/assets/images/icons/my-account.svg"
 import WishListUpdated from "@local/assets/images/icons/WishListUpdated2.svg"
@@ -25,6 +25,7 @@ import Notification from "@local/assets/images/icons/NotificationUpdated.svg"
 import ErrorModal from "../Modal/ErrorModal"
 import { useLogoutModel } from "@local/layouts/privateLayout.model"
 import { Loader } from "@local/redux/dispatcher/Loader"
+import { UserState } from "@local/redux/dispatcher/UserState"
 import { useSelector } from "react-redux"
 import useWishlistController from "@local/controllers/privateControllers/wishlist.controller"
 
@@ -33,16 +34,46 @@ const drawerWidth = 240
 function PrimaryHeader(props) {
   const theme = useTheme()
   const router = useRouter()
-  const { window } = props
+  const { window: drawerWindow } = props
   const [mobileOpen, setMobileOpen] = React.useState(false)
   const isLoggedIn = StorageManager.get(IS_LOGGED)
   const [showLogout, setShowLogout] = React.useState(false)
   const model = useLogoutModel()
   const [anchorEl, setAnchorEl] = React.useState(null)
   const [passwordFlag, setPasswordFlag] = React.useState(false)
+  const [guestCartCount, setGuestCartCount] = React.useState(0)
   const { wishlist_count } = useSelector((state) => state?.app)
   const cartCount = useSelector((state) => state?.app?.cart_count)
   const wishListController = useWishlistController()
+
+  React.useEffect(() => {
+    const browserWindow = globalThis.window
+    if (!browserWindow) return
+
+    const syncGuestCartCount = () => {
+      try {
+        const storedItems = JSON.parse(localStorage.getItem("weaventra_market_cart") || "[]")
+        const itemCount = Array.isArray(storedItems)
+          ? storedItems.reduce((count, item) => count + (Number(item.quantity) || 0), 0)
+          : 0
+
+        setGuestCartCount(itemCount)
+        if (!isLoggedIn && itemCount > 0 && itemCount !== Number(cartCount)) {
+          UserState.cart_count(itemCount)
+        }
+      } catch (error) {
+        console.error("Failed to restore guest cart count:", error)
+      }
+    }
+
+    syncGuestCartCount()
+    browserWindow.addEventListener("weaventra:guest-cart-updated", syncGuestCartCount)
+    browserWindow.addEventListener("storage", syncGuestCartCount)
+    return () => {
+      browserWindow.removeEventListener("weaventra:guest-cart-updated", syncGuestCartCount)
+      browserWindow.removeEventListener("storage", syncGuestCartCount)
+    }
+  }, [isLoggedIn, cartCount])
 
   const handleLogout = async () => {
     Loader.show()
@@ -81,7 +112,7 @@ function PrimaryHeader(props) {
     if (isSocialLogged === "false") {
       setPasswordFlag(true)
     }
-    if (isLoggedIn) {
+    if (isLoggedIn && !StorageManager.get(IS_DEMO_LOGIN)) {
       wishListController?.fetchWishlistProduct()
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -123,7 +154,7 @@ function PrimaryHeader(props) {
     </Box>
   )
 
-  const container = window !== undefined ? () => window().document.body : undefined
+  const container = drawerWindow !== undefined ? () => drawerWindow().document.body : undefined
 
   return (
     <Grid container sx={{ display: "flex" }}>
@@ -150,18 +181,36 @@ function PrimaryHeader(props) {
               role="link"
               tabIndex={0}
               aria-label={`${props.title} home`}
-              sx={{ display: "flex", alignItems: "center", gap: 1, flexGrow: 1, cursor: "pointer", minWidth: 0 }}>
+              sx={{
+                display: "flex",
+                alignItems: "center",
+                gap: 1,
+                flexGrow: 1,
+                cursor: "pointer",
+                minWidth: 0
+              }}>
               <Box
                 component="img"
                 src="/images/brand/weaventra-mark.png"
                 alt=""
-                sx={{ width: { xs: 32, sm: 38 }, height: { xs: 32, sm: 38 }, objectFit: "contain", flex: "0 0 auto" }}
+                sx={{
+                  width: { xs: 32, sm: 38 },
+                  height: { xs: 32, sm: 38 },
+                  objectFit: "contain",
+                  flex: "0 0 auto"
+                }}
               />
               <Typography
                 variant="heading1"
                 component="span"
                 color={theme.palette.primary.main}
-                sx={{ display: { md: "block" }, cursor: "pointer", fontWeight: 700, whiteSpace: "nowrap", fontSize: { xs: ".95rem", sm: "1.25rem" } }}>
+                sx={{
+                  display: { md: "block" },
+                  cursor: "pointer",
+                  fontWeight: 700,
+                  whiteSpace: "nowrap",
+                  fontSize: { xs: ".95rem", sm: "1.25rem" }
+                }}>
                 {props.title}
               </Typography>
             </Box>
@@ -314,11 +363,26 @@ function PrimaryHeader(props) {
             ) : (
               <React.Fragment>
                 <Grid
+                  item
                   container
-                  sx={{ mr: 2, display: { xs: "none", md: "flex" } }}
+                  direction="row"
+                  alignItems="center"
+                  sx={{ mr: 2 }}
                   spacing={1}
                   justifyContent="flex-end">
-                  <Grid item>
+                  {guestCartCount > 0 && (
+                    <Grid item>
+                      <IconButton
+                        aria-label={`Go to cart, ${guestCartCount} items. Sign in required.`}
+                        onClick={() => navigate("/auth/login?returnUrl=%2Fuser%2Fcart")}
+                        size="large">
+                        <Badge badgeContent={guestCartCount} color="primary">
+                          <Image src={CartUpdated} width={24} height={24} alt="" />
+                        </Badge>
+                      </IconButton>
+                    </Grid>
+                  )}
+                  <Grid item sx={{ display: { xs: "none", md: "block" } }}>
                     <Button
                       variant="text"
                       onClick={() => navigate("/auth/login")}
@@ -326,12 +390,12 @@ function PrimaryHeader(props) {
                       Sign In
                     </Button>
                   </Grid>
-                  <Grid item>
+                  <Grid item sx={{ display: { xs: "none", md: "block" } }}>
                     <Typography variant="p1" sx={{ color: "var(--color-border)" }}>
                       |
                     </Typography>
                   </Grid>
-                  <Grid item>
+                  <Grid item sx={{ display: { xs: "none", md: "block" } }}>
                     <Button
                       variant="contained"
                       onClick={() => navigate("/auth/signup")}
@@ -361,20 +425,20 @@ function PrimaryHeader(props) {
                   }}>
                   My Orders
                 </MenuItem>
-                <MenuItem
+                {/* <MenuItem
                   onClick={() => {
                     handleMenu("profile", "/user/edit-profile")
                   }}>
                   Edit Profile
-                </MenuItem>
-                {passwordFlag ? (
+                </MenuItem> */}
+                {/* {passwordFlag ? (
                   <MenuItem
                     onClick={() => {
                       handleMenu("set-password", "/user/change-password")
                     }}>
                     Change Password
                   </MenuItem>
-                ) : null}
+                ) : null} */}
                 <MenuItem
                   onClick={() => {
                     handleMenu("address", "/user/address")

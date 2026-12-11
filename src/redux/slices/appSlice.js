@@ -22,6 +22,7 @@ export const appSlice = createSlice({
       state.user = {}
       state.authToken = null
       state.isLogged = false
+      state.cart_count = 0
     },
     observe: (state) => {
       state.observe = new Date().getTime()

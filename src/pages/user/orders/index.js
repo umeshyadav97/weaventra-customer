@@ -30,6 +30,11 @@ const Order = () => {
             </Grid>
           </Breadcrumbs>
         </Box>
+        {/* <Grid container item>
+          <Grid item xs={12} sm={10} md={7} lg={5} className={styles.header_border}>
+            <Typography className={styles.header}>Orders</Typography>
+          </Grid>
+        </Grid> */}
         <Grid container className={styles.tabs}>
           {steps?.map((step) => {
             return (
@@ -46,7 +51,7 @@ const Order = () => {
           })}
         </Grid>
         {activeTab === "online" && <OnlineOrderList />}
-        {activeTab === "in-store" && <InstoreOrderList />}
+        {/* {activeTab === "in-store" && <InstoreOrderList />} */}
       </Grid>
     </React.Fragment>
   )

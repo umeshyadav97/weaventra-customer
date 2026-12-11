@@ -470,5 +470,14 @@ export const useStyles = makeStyles((theme) => ({
   shipping: {
     borderBottom: `1px solid #dfe7f5`,
     padding: "20px 0px"
+  },
+  header: {
+    fontFamily: "Inter SemiBold",
+    fontSize: "24px",
+    textTransform: "capitalize"
+  },
+  header_border: {
+    borderBottom: `2px solid ${theme.palette.text.lightgrey}`,
+    marginBottom: "20px"
   }
 }))

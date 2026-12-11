@@ -20,11 +20,11 @@ const useOrderController = () => {
       tab: "online",
       id: 1
     },
-    {
-      title: "In Store Order",
-      tab: "in-store",
-      id: 2
-    }
+    // {
+    //   title: "In Store Order",
+    //   tab: "in-store",
+    //   id: 2
+    // }
   ]
 
   return {

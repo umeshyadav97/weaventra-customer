@@ -108,8 +108,9 @@ export const useStyles = makeStyles((theme) => ({
     fontSize: "14px",
     fontWeight: 500,
     cursor: "pointer",
+    color: "#718078",
     "&:hover": {
-      color: theme.palette.secondary.main
+      color: "#bd4e2c"
     }
   },
   header: {
@@ -211,26 +212,113 @@ export const useStyles = makeStyles((theme) => ({
     }
   },
   address_container: {
-    color: theme.palette.text.main,
-    maxWidth: "1200px"
+    color: "#173f35",
+    maxWidth: "1200px",
+    padding: "32px 28px 64px",
+    margin: "0 auto",
+    [theme.breakpoints.down("sm")]: { padding: "24px 16px 40px" }
   },
   add_header: {
-    color: theme.palette.text.main,
-    fontSize: "24px",
-    fontFamily: "Inter SemiBold"
+    color: "#173f35",
+    fontSize: "30px",
+    lineHeight: 1.2,
+    fontFamily: "Inter SemiBold",
+    [theme.breakpoints.down("sm")]: { fontSize: "25px" }
+  },
+  form_subtitle: {
+    color: "#718078",
+    fontSize: "14px",
+    lineHeight: 1.5,
+    marginTop: "7px"
+  },
+  address_section_header: {
+    color: "#173f35",
+    fontFamily: "Inter SemiBold",
+    fontSize: "17px",
+    lineHeight: 1.3,
+    margin: 0
+  },
+  address_button_text: {
+    fontFamily: "Inter SemiBold",
+    fontSize: "14px",
+    color: "inherit",
+    textTransform: "none"
   },
   header_box: {
-    borderBottom: `1px solid ${theme.palette.text.lightgrey}`,
-    wordWrap: "break-word"
+    borderBottom: "1px solid #e8dfd2",
+    wordWrap: "break-word",
+    paddingBottom: "20px",
+    marginBottom: "24px"
   },
   back_btn: {
-    marginRight: "10px",
-    cursor: "pointer"
+    width: "40px",
+    height: "40px",
+    marginRight: "12px",
+    color: "#173f35",
+    backgroundColor: "#fffdfa",
+    border: "1px solid #e8dfd2",
+    borderRadius: "12px",
+    transition: "background-color 160ms ease, transform 160ms ease",
+    "&:hover": {
+      backgroundColor: "#e8f0e9",
+      transform: "translateX(-2px)"
+    }
+  },
+  border: {
+    padding: "24px 28px 28px",
+    marginBottom: "20px",
+    marginLeft: "auto",
+    marginRight: "auto",
+    border: "1px solid #e8dfd2",
+    borderRadius: "18px",
+    backgroundColor: "#fffdfa",
+    boxShadow: "0 8px 28px rgba(40, 51, 43, 0.045)",
+    "& .MuiOutlinedInput-root": {
+      height: "52px",
+      padding: 0,
+      borderRadius: "12px",
+      backgroundColor: "#fffdfa",
+      "& fieldset": { borderColor: "#ded8ce" },
+      "&:hover fieldset": { borderColor: "#8ca397" },
+      "&.Mui-focused fieldset": { borderColor: "#2a7257", borderWidth: "1.5px" }
+    },
+    "& .MuiOutlinedInput-input": { padding: "14px 15px", fontSize: "15px" },
+    "& .MuiSelect-select": { padding: "14px 15px" },
+    "& .MuiFormHelperText-root": { marginLeft: "2px" },
+    "& .MuiFormHelperText-root:not(.Mui-error)": { display: "none" },
+    [theme.breakpoints.down("sm")]: { padding: "20px 16px 22px" }
+  },
+  detailHeader: {
+    paddingBottom: "14px",
+    borderBottom: "1px solid #f0e9df"
+  },
+  inputContainer: {
+    marginTop: "16px",
+    "& .MuiOutlinedInput-root": {
+      height: "52px",
+      padding: 0,
+      borderRadius: "12px",
+      backgroundColor: "#fffdfa",
+      "& fieldset": { borderColor: "#ded8ce" },
+      "&:hover fieldset": { borderColor: "#8ca397" },
+      "&.Mui-focused fieldset": { borderColor: "#2a7257", borderWidth: "1.5px" }
+    },
+    "& .MuiOutlinedInput-input": { padding: "14px 15px", fontSize: "15px" },
+    "& .MuiSelect-select": { padding: "14px 15px" },
+    "& .MuiFormHelperText-root": { marginLeft: "2px" },
+    "& .MuiFormHelperText-root:not(.Mui-error)": { display: "none" }
   },
   add_label: {
-    fontSize: "14px",
+    color: "#304d42",
+    fontSize: "13px",
     fontFamily: "Inter Medium",
-    marginBottom: "10px"
+    marginBottom: "8px"
+  },
+  address_form_actions: {
+    gap: "12px",
+    marginTop: "20px",
+    "& .MuiButton-root": { minWidth: 0, flex: "0 1 180px" },
+    [theme.breakpoints.down("sm")]: { justifyContent: "space-between" }
   },
   helper: {
     // color: "#ff0040",
@@ -239,27 +327,27 @@ export const useStyles = makeStyles((theme) => ({
     fontFamily: "Inter Medium"
   },
   cancelBtn: {
-    marginTop: "10px",
-    marginRight: "10px",
+    marginTop: 0,
+    marginRight: 0,
     height: "48px",
-    width: "200px",
+    width: "180px",
     [theme.breakpoints.down("md")]: {
-      width: "120px",
-      minWidth: "120px"
+      width: "150px",
+      minWidth: "150px"
     },
     [theme.breakpoints.down("sm")]: {
-      width: "100px",
-      minWidth: "100px"
+      width: "calc(50% - 8px)",
+      minWidth: "0"
     }
   },
   saveAddressBtn: {
-    width: "200px",
-    marginTop: "10px",
+    width: "180px",
+    marginTop: 0,
     [theme.breakpoints.down("md")]: {
       width: "180px"
     },
     [theme.breakpoints.down("sm")]: {
-      width: "170px"
+      width: "calc(50% - 8px)"
     }
   },
   btnText: {
@@ -476,6 +564,38 @@ export const useStyles = makeStyles((theme) => ({
       backgroundColor: theme.palette.text.main,
       color: theme.palette.text.white,
       boxShadow: "0 0 15px 0 rgba(0,0,0,0.22)"
+    }
+  },
+  address_primary_btn: {
+    color: "#fffdfa",
+    background: "#173f35",
+    border: "1px solid #173f35",
+    borderRadius: "11px",
+    minWidth: "186px",
+    minHeight: "48px",
+    padding: "0 20px",
+    textTransform: "none",
+    fontWeight: 700,
+    "&:hover": {
+      backgroundColor: "#245a49",
+      borderColor: "#245a49",
+      boxShadow: "0 8px 18px rgba(23, 63, 53, 0.16)"
+    }
+  },
+  address_secondary_btn: {
+    color: "#173f35",
+    background: "#fffdfa",
+    border: "1px solid #d8e2da",
+    borderRadius: "11px",
+    minWidth: "186px",
+    minHeight: "48px",
+    padding: "0 20px",
+    textTransform: "none",
+    fontWeight: 700,
+    "&:hover": {
+      backgroundColor: "#f4f8f5",
+      borderColor: "#8ca397",
+      boxShadow: "0 6px 16px rgba(23, 63, 53, 0.08)"
     }
   },
   outline_wide_btn: {

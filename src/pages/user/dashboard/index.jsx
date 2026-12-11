@@ -7,6 +7,7 @@ import useProductsConstroller from "@local/controllers/products-controllers/prod
 import InfiniteScroll from "react-infinite-scroll-component"
 import PaginationLoader from "@local/components/PaginationLoader/PaginationLoader"
 import ProductFilter from "./Filter"
+import ProductCategoryFilter from "@local/components/productsComponents/ProductCategoryFilter"
 
 function Dashboard() {
   const styles = useStyles()
@@ -79,8 +80,18 @@ function Dashboard() {
   return (
     <React.Fragment>
       <Grid container sx={styles.main} justifyContent="space-between">
-        <Grid container alignItems="center">
-          <ProductFilter
+        <Grid
+          container
+          alignItems="center"
+          item
+          xs={12}>
+          <ProductCategoryFilter
+            category={category}
+            activeTab={activeTab}
+            changeTab={changeTab}
+            fetchCategory={productController.fetchCategory}
+          />
+          {/* <ProductFilter
             Filter={Filter}
             SORT_FILTER={SORT_FILTER}
             sortValue={sortValue}
@@ -116,10 +127,10 @@ function Dashboard() {
             selectedSubCategoryId={selectedSubCategoryId}
             handleSizeCheckBox={handleSizeCheckBox}
             handleColorCheckBox={handleColorCheckBox}
-          />
+          /> */}
 
           {/*Product Listing */}
-                    <Grid item xs={12}>
+          <Grid item xs={12}>
             <Typography sx={{ mb: 1, color: "text.secondary" }}>
               {productController.productsLoading && productController.totalProducts === 0
                 ? "Loading products..."

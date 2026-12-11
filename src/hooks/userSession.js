@@ -11,10 +11,8 @@ export function useUserSession() {
   }
 
   const deleteSession = () => {
-    const cookieNames = Object.keys(cookies)
-    cookieNames.map((cookie) => {
-      removeCookie(cookie, CookieOptions)
-    })
+    const sessionCookies = [CookieKeys.Auth, CookieKeys.API_TOKEN, CookieKeys.REFRESH_TOKEN]
+    sessionCookies.forEach((cookie) => removeCookie(cookie, CookieOptions))
   }
 
   const isValidSession = () => {

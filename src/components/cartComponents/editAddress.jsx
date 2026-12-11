@@ -55,7 +55,7 @@ const EditAddress = ({ handleTab, id }) => {
       {loading ? (
         <LoaderContent />
       ) : (
-        <Grid container className={styles.container}>
+        <Grid container className={styles.address_container}>
           {/* Breadcrumbs */}
           <Breadcrumbs separator="/" aria-label="breadcrumb" className={styles.breadcrumbs}>
             <Typography
@@ -72,11 +72,14 @@ const EditAddress = ({ handleTab, id }) => {
             <Typography className={styles.breadcrumbs_text}>Edit Address</Typography>
           </Breadcrumbs>
           {/* Heading */}
-          <Grid container item>
-            <Grid container item xs={8} alignItems="center">
+          <Grid container item className={styles.header_box}>
+            <Grid container item xs={12} alignItems="center">
               <Grid item>
-                <Typography variant="h4" className={styles.header}>
+                <Typography component="h1" className={styles.add_header}>
                   Edit Address
+                </Typography>
+                <Typography className={styles.form_subtitle}>
+                  Update your delivery details whenever they change.
                 </Typography>
               </Grid>
             </Grid>
@@ -85,15 +88,15 @@ const EditAddress = ({ handleTab, id }) => {
           <Grid container item xs={12} sm={9} md={8} className={styles.border}>
             {/* Header */}
             <Grid container item className={styles.detailHeader}>
-              <Typography variant="h4" className={styles.sideHeader}>
+              <Typography component="h2" className={styles.address_section_header}>
                 Personal Details
               </Typography>
             </Grid>
             {/* Name */}
-            <Grid container item spacing={4} className={styles.inputContainer}>
+            <Grid container item spacing={3} className={styles.inputContainer}>
               {/* First Name */}
               <Grid item xs={12} sm={6}>
-                <Typography variant="h4" className={styles.label}>
+              <Typography className={styles.add_label}>
                   First Name
                 </Typography>
                 <InputField
@@ -110,7 +113,7 @@ const EditAddress = ({ handleTab, id }) => {
               </Grid>
               {/* Last Name */}
               <Grid item xs={12} sm={6}>
-                <Typography variant="h4" className={styles.label}>
+              <Typography className={styles.add_label}>
                   Last Name
                 </Typography>
                 <InputField
@@ -129,7 +132,7 @@ const EditAddress = ({ handleTab, id }) => {
             {/* Country Code + Phone No */}
             <Grid container item spacing={2} className={styles.inputContainer}>
               <Grid item xs={12} sm={10} md={8} lg={6}>
-                <Typography variant="h4" className={styles.label}>
+                <Typography className={styles.add_label}>
                   Phone Number
                 </Typography>
                 <Grid container spacing={2}>
@@ -138,7 +141,7 @@ const EditAddress = ({ handleTab, id }) => {
                     <MuiPhoneNumber
                       id="countrycode"
                       variant="outlined"
-                      size="large"
+                      size="small"
                       onChange={handleCountryCode}
                       value={record.country_code}
                       error={!errors.country_code.valid}
@@ -168,20 +171,21 @@ const EditAddress = ({ handleTab, id }) => {
           <Grid container item xs={12} sm={9} md={8} className={styles.border}>
             {/* Header */}
             <Grid container item className={styles.detailHeader}>
-              <Typography variant="h4" className={styles.sideHeader}>
+              <Typography component="h2" className={styles.address_section_header}>
                 Address Details
               </Typography>
             </Grid>
             <Grid container item spacing={2} className={styles.inputContainer}>
               {/* Country */}
               <Grid item xs={12} sm={6}>
-                <Typography variant="h4" className={styles.label}>
+                <Typography className={styles.add_label}>
                   Country
                 </Typography>
                 <Dropdown
                   variant="outlined"
                   labelId="dropdown-label"
                   id="country"
+                  size="small"
                   value={record.country}
                   defaultValue={record.country}
                   fullWidth
@@ -194,19 +198,20 @@ const EditAddress = ({ handleTab, id }) => {
                     </MenuItem>
                   ))}
                 </Dropdown>
-                <FormHelperText className={styles.helper}>
+                <FormHelperText error={!errors.country.valid} className={styles.helper}>
                   {!errors.country.valid ? errors.country.message : " "}
                 </FormHelperText>
               </Grid>
               {/* State/Province */}
               <Grid item xs={12} sm={6}>
-                <Typography variant="h4" className={styles.label}>
+                <Typography className={styles.add_label}>
                   State/Province
                 </Typography>
                 <Dropdown
                   variant="outlined"
                   labelId="dropdown-label"
                   id="state"
+                  size="small"
                   value={record.state}
                   defaultValue={record.state}
                   fullWidth
@@ -219,7 +224,7 @@ const EditAddress = ({ handleTab, id }) => {
                     </MenuItem>
                   ))}
                 </Dropdown>
-                <FormHelperText className={styles.helper}>
+                <FormHelperText error={!errors.state.valid} className={styles.helper}>
                   {!errors.state.valid ? errors.state.message : " "}
                 </FormHelperText>
               </Grid>
@@ -227,7 +232,7 @@ const EditAddress = ({ handleTab, id }) => {
             <Grid container item spacing={2} className={styles.inputContainer}>
               {/* City */}
               <Grid item xs={12} sm={6}>
-                <Typography variant="h4" className={styles.label}>
+                <Typography className={styles.add_label}>
                   City
                 </Typography>
                 <InputField
@@ -244,7 +249,7 @@ const EditAddress = ({ handleTab, id }) => {
               </Grid>
               {/* Zip Code */}
               <Grid item xs={12} sm={6}>
-                <Typography variant="h4" className={styles.label}>
+                <Typography className={styles.add_label}>
                   Zip Code
                 </Typography>
                 <InputField
@@ -263,7 +268,7 @@ const EditAddress = ({ handleTab, id }) => {
             <Grid container item spacing={2} className={styles.inputContainer}>
               {/* Address Line 1 */}
               <Grid item xs={12} sm={6}>
-                <Typography variant="h4" className={styles.label}>
+                <Typography className={styles.add_label}>
                   Address Line 1
                 </Typography>
                 <InputField
@@ -280,7 +285,7 @@ const EditAddress = ({ handleTab, id }) => {
               </Grid>
               {/* Address Line 2 */}
               <Grid item xs={12} sm={6}>
-                <Typography variant="h4" className={styles.label}>
+                <Typography className={styles.add_label}>
                   Address Line 2
                 </Typography>
                 <InputField
@@ -304,18 +309,18 @@ const EditAddress = ({ handleTab, id }) => {
               </Grid>
             </Grid>
             {/* Submit Btn */}
-            <Grid container item justifyContent="space-between">
+            <Grid container item justifyContent="flex-end" className={styles.address_form_actions}>
               <OutlinedPrimaryButton
                 isSecondary={true}
                 onClick={() => (handleTab ? handleTab("shipping") : router.push("/user/address"))}
-                className={`${styles.cancelBtn} ${styles.outline_sec_btn}`}>
-                <Typography className={styles.side_header}>Cancel</Typography>
+                className={`${styles.cancelBtn} ${styles.address_secondary_btn}`}>
+                <Typography className={styles.address_button_text}>Cancel</Typography>
               </OutlinedPrimaryButton>
               <PrimaryButton
                 type="submit"
                 onClick={() => handleUpdateAddress(ID, handleTab)}
-                className={`${styles.saveAddressBtn} ${styles.outline_btn}`}>
-                <Typography className={styles.side_header}>Update Address</Typography>
+                className={`${styles.saveAddressBtn} ${styles.address_primary_btn}`}>
+                <Typography className={styles.address_button_text}>Update Address</Typography>
               </PrimaryButton>
             </Grid>
           </Grid>

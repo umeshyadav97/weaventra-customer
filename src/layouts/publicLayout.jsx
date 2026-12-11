@@ -8,8 +8,13 @@ export default function PublicLayout({ children }) {
   const isLoggedIn = useIsLoggedIn()
 
   React.useEffect(() => {
-    if (isLoggedIn) {
-      router.replace("/user/dashboard")
+    if (isLoggedIn && router.isReady) {
+      const requestedPath = router.query.returnUrl
+      const returnPath =
+        typeof requestedPath === "string" && requestedPath.startsWith("/") && !requestedPath.startsWith("//")
+          ? requestedPath
+          : "/user/dashboard"
+      router.replace(returnPath)
     }
   }, [isLoggedIn, router])
 

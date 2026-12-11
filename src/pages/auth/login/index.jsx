@@ -18,8 +18,7 @@ import React from "react"
 import { useStyles } from "@local/styles/auth/commonStyles"
 
 const Login = () => {
-  const { showPassword, showLoader, togglePasswordVisibility, userLogin, navigateToSignUp } =
-    useLoginController()
+  const { showPassword, showLoader, togglePasswordVisibility, userLogin } = useLoginController()
 
   const styles = useStyles()
 
@@ -37,6 +36,7 @@ const Login = () => {
           mb: { xs: 3.5, sm: 4.5 }
         }}>
         <Typography sx={styles.authEyebrow}>Your account</Typography>
+        {/* Temporarily hidden while the local demo login is in use. Sign-up remains unchanged.
         <Box sx={{ display: "flex", alignItems: "center", gap: { xs: 0.5, sm: 1 } }}>
           <Typography sx={{ color: "var(--color-text-secondary)", fontSize: ".84rem" }}>
             New here?
@@ -45,6 +45,7 @@ const Login = () => {
             Create account
           </Button>
         </Box>
+        */}
       </Box>
 
       <Typography component="h1" sx={styles.authHeading}>
@@ -53,7 +54,6 @@ const Login = () => {
       <Typography sx={styles.authSubtitle}>
         Sign in to continue to your Weaventra Market account.
       </Typography>
-
       <Formik
         validateOnMount
         initialValues={LoginValidator.initialValues}
@@ -68,7 +68,7 @@ const Login = () => {
               <TextField
                 size="small"
                 sx={styles.authInput}
-                placeholder="you@example.com"
+                placeholder="demo@weaventra.com"
                 id="email"
                 name="email"
                 inputProps={{ style: { fontSize: 15, padding: 15 } }}
@@ -76,7 +76,7 @@ const Login = () => {
                 variant="outlined"
                 onChange={handleChange}
                 onBlur={handleBlur}
-                helperText={touched.email ? errors.email : ""}
+                helperText={touched.email ? errors.email : "Demo login email: demo@weaventra.com"}
                 error={touched.email && Boolean(errors.email)}
                 type="email"
                 fullWidth
@@ -91,14 +91,14 @@ const Login = () => {
               <TextField
                 size="small"
                 sx={styles.authInput}
-                placeholder="Enter your password"
+                placeholder="demo@1234"
                 id="password"
                 name="password"
                 value={values.password}
                 inputProps={{ style: { fontSize: 15, padding: 15 } }}
                 variant="outlined"
                 onBlur={handleBlur}
-                helperText={touched.password ? errors.password : ""}
+                helperText={touched.password ? errors.password : "Demo password: demo@1234"}
                 error={touched.password && Boolean(errors.password)}
                 onChange={handleChange}
                 type={showPassword ? "text" : "password"}

@@ -9,7 +9,18 @@ const useAddAddressConstroller = () => {
   const [sending, setSending] = useState(false)
   const [record, setRecord] = useState(addressConstants.newAddress())
   const [errors, setErrors] = useState(addressConstants.validationRules())
-  const [countries, setCountries] = useState([])
+  const [countries, setCountries] = useState([
+    "India",
+    "United States",
+    "United Kingdom",
+    "Canada",
+    "Australia",
+    "United Arab Emirates",
+    "Germany",
+    "France",
+    "Singapore",
+    "Japan"
+  ]);
   const [states, setStates] = useState([])
   const router = useRouter()
 
@@ -61,19 +72,19 @@ const useAddAddressConstroller = () => {
     setRecord(tempData)
   }
 
-  const fetchCountries = async () => {
-    try {
-      const resp = await aam.getCountry()
-      if (resp.success) {
-        const result = resp.data
-        setCountries(result)
-      }
-    } catch (e) {
-      const msg =
-        typeof e.data.error?.message === "string" ? e.data.error?.message : e.data.error?.message[0]
-      Toast.error(msg || `Error Fetching Country List. Please Refresh`)
-    }
-  }
+  // const fetchCountries = async () => {
+  //   try {
+  //     const resp = await aam.getCountry()
+  //     if (resp.success) {
+  //       const result = resp.data
+  //       setCountries(result)
+  //     }
+  //   } catch (e) {
+  //     const msg =
+  //       // typeof e?.data?.error?.message === "string" ? e.data.error?.message : e.data.error?.message[0]
+  //       Toast?.error(msg || `Error Fetching Country List. Please Refresh`)
+  //   }
+  // }
 
   const handleStateChange = async (ID) => {
     try {
@@ -127,7 +138,7 @@ const useAddAddressConstroller = () => {
     handleCountryChange,
     handleStateChange,
     handleCheckBox,
-    fetchCountries,
+    // fetchCountries,
     handleAddAddress
   }
 }

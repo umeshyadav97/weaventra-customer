@@ -13,7 +13,7 @@ import { apiError, offlineNotation } from "./errorParser"
 // import { CookieKeys } from "@local/constants/cookieKeys"
 // import { UserState } from "@local/redux/dispatcher/UserState"
 import StorageManager from "@local/storage/StorageManager"
-import { API_TOKEN } from "@local/storage/StorageKeys"
+import { API_TOKEN, IS_DEMO_LOGIN } from "@local/storage/StorageKeys"
 
 // ********************
 // Create a new Instance of NetworkManager by passing APIRouter argument
@@ -79,6 +79,9 @@ export default function networkManager(router, withFile = false) {
         return offlineManager(router.offlineJson)
       }
       if (err.response?.status === 401) {
+        if (StorageManager.get(IS_DEMO_LOGIN)) {
+          return new APIError("Demo login cannot access this server-backed resource yet", err.code)
+        }
         localStorage.clear()
         window.location.replace("/auth/login")
         // Future reference

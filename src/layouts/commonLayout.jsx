@@ -15,13 +15,13 @@ function CommonLayout({ children }) {
   return (
     <Box sx={styles.main}>
       <Grid container>
-        {router.pathname !== "/" && (
+        {/* {router.pathname !== "/" && (
           <Grid item xs={12}>
             <Button onClick={goBack} startIcon={<ArrowBackIcon />}>
               Back
             </Button>
           </Grid>
-        )}
+        )} */}
         <Grid item xs={12}>
           {children}
         </Grid>

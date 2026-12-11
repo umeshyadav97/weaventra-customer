@@ -21,7 +21,9 @@ const ProductCard = ({ data, onDelete }) => {
 
   return (
     <React.Fragment>
-      <Grid container item onClick={() => viewDetail(data?.product_id)}>
+      <Grid container item
+      // onClick={() => viewDetail(data?.product_id)}
+      >
         <div
           style={{
             border: `1px solid ${theme.palette.text.lightgrey}`,

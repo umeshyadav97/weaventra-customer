@@ -137,27 +137,30 @@ const useProductDetailsController = () => {
         if (existingIndex >= 0) {
           const existingItem = items[existingIndex]
           const nextQuantity = Math.min(
-            productDetails.stock || Infinity,
+            maxStock,
             (Number(existingItem.quantity) || 0) + safeQuantity
           )
-          const updatedItem = {
+          items[existingIndex] = {
             ...existingItem,
             quantity: nextQuantity,
+            unit_price: Number(productDetails.price || 0),
             sub_total: nextQuantity * Number(productDetails.price || 0)
           }
-          items[existingIndex] = updatedItem
         } else {
           items.push({
             id: `dummyjson-${productId}`,
             product: productId,
             quantity: safeQuantity,
+            unit_price: Number(productDetails.price || 0),
             sub_total: safeQuantity * Number(productDetails.price || 0),
             selected_size: "Standard",
             colour: "Default",
             is_marketplace_product: true,
             product_details: {
               title: productDetails.title,
-              cover_image_url: productDetails.cover_image_url
+              cover_image_url: productDetails.cover_image_url,
+              price: Number(productDetails.price || 0),
+              stock: productDetails.stock
             }
           })
         }
@@ -165,10 +168,11 @@ const useProductDetailsController = () => {
         localStorage.setItem(cartKey, JSON.stringify(items))
         const itemCount = items.reduce((count, item) => count + (Number(item.quantity) || 0), 0)
         UserState.cart_count(itemCount)
+        window.dispatchEvent(new Event("weaventra:guest-cart-updated"))
         setCartFlag(true)
         Toast.success(`${productDetails.title} added to your cart`)
       } catch (error) {
-        console.error("Failed to add DummyJSON product to cart:", error)
+        console.error("Failed to save DummyJSON product to cart:", error)
         Toast.error("Could not add this product to your cart. Please try again.")
       } finally {
         setIsClicked(false)

@@ -4,7 +4,7 @@ import { useRouter } from "next/router"
 import { useLoginModel } from "@local/models/auth-models/login.model"
 import { Toast } from "@local/helpers/toasts/toastHelper"
 import StorageManager from "@local/storage/StorageManager"
-import { API_TOKEN, IS_LOGGED, LOGOUT_TOKEN } from "@local/storage/StorageKeys"
+import { API_TOKEN, IS_DEMO_LOGIN, IS_LOGGED, LOGOUT_TOKEN } from "@local/storage/StorageKeys"
 import { UserState } from "@local/redux/dispatcher/UserState"
 import { useWishlistModel } from "@local/models/privateModels/wishlist.model"
 import { CookieKeys, CookieOptions } from "@local/constants/cookieKeys"
@@ -34,11 +34,16 @@ const useLoginController = () => {
       setCookie(CookieKeys.Auth, access, CookieOptions)
       setCookie(CookieKeys.REFRESH_TOKEN, refresh, CookieOptions)
       StorageManager.put(IS_LOGGED, true)
+      if (response.data.is_demo) {
+        StorageManager.put(IS_DEMO_LOGIN, true)
+      } else {
+        StorageManager.removeItem(IS_DEMO_LOGIN)
+      }
       StorageManager.put(LOGOUT_TOKEN, refresh)
       StorageManager.put(API_TOKEN, access)
       localStorage.setItem("social_signup", response.data.social_signup)
       Toast.success("Login Successful")
-      fetchWishlistProduct()
+      if (!response.data.is_demo) fetchWishlistProduct()
     } else {
       if (response.data.error) {
         if (Array.isArray(response.data.error.message) && response.data.error.message.length > 0) {

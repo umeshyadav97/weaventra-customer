@@ -1,8 +1,8 @@
 import LoaderContent from "@local/components/Loader/LoaderContent"
 import DeleteModal from "@local/components/Modal/DeleteModal"
 import { capitalize, capitalizeStr } from "@local/helpers/textUtils"
-import { Breadcrumbs, Button, Grid, Typography, useMediaQuery } from "@mui/material"
-import React, { useEffect } from "react"
+import { Breadcrumbs, Button, Grid, IconButton, Typography, useMediaQuery } from "@mui/material"
+import React from "react"
 import InfiniteScroll from "react-infinite-scroll-component"
 import { useStyles } from "@local/styles/addressStyles"
 import { useRouter } from "next/router"
@@ -22,7 +22,7 @@ const Address = () => {
     address,
     confirmDelete,
     setConfirmDelete,
-    fetchSavedAddresses,
+
     handleDeleteAddress,
     handleDefault
   } = useAddressConstroller()
@@ -33,13 +33,13 @@ const Address = () => {
     router.push(route)
   }
 
-  useEffect(() => {
-    if (isLoggedIn) {
-      fetchSavedAddresses()
-      window.scrollTo(0, 0)
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
+  // useEffect(() => {
+  //   if (isLoggedIn) {
+  //     fetchSavedAddresses()
+  //     window.scrollTo(0, 0)
+  //   }
+  //   // eslint-disable-next-line react-hooks/exhaustive-deps
+  // }, [])
 
   return (
     <React.Fragment>
@@ -58,10 +58,18 @@ const Address = () => {
             {address.length ? (
               <>
                 {/* Heading */}
-                <Grid container item justifyContent="space-between" alignItems="center">
+                <Grid
+                  container
+                  item
+                  justifyContent="space-between"
+                  alignItems="center"
+                  className={styles.pageHeader}>
                   <Grid item>
                     <Typography variant="h4" className={styles.header}>
                       Saved Addresses
+                    </Typography>
+                    <Typography className={styles.subheading}>
+                      Manage your delivery details for a smoother checkout.
                     </Typography>
                   </Grid>
                   <Grid item>
@@ -69,7 +77,7 @@ const Address = () => {
                       isSecondary={true}
                       className={`${styles.newAddressBtn} ${styles.outline_sec_btn}`}
                       onClick={() => router.push("/user/address/add-new-address")}>
-                      <Typography variant="h4" className={styles.sideHeader}>
+                      <Typography variant="h4" className={styles.newAddressText}>
                         Add new Address
                       </Typography>
                     </Button>
@@ -91,21 +99,22 @@ const Address = () => {
                           xs={12}
                           direction="column"
                           spacing={1}
-                          className={styles.box}
                           key={item.id}
-                          style={{
-                            backgroundColor: item.is_default ? "#FFECF1" : "",
-                            border: item.is_default ? "2px solid #FC68A2" : ""
-                          }}>
+                          className={`${styles.box} ${item.is_default ? styles.defaultBox : ""}`}>
                           <Grid
                             item
                             direction={matches ? "column-reverse" : "row"}
                             container
                             justifyContent="space-between">
                             <Grid item xs={12} sm={7}>
-                              <Typography variant="h4" className={styles.sideHeader}>
-                                {`${capitalizeStr(item.first_name)} ${capitalize(item.last_name)}`}
-                              </Typography>
+                              <div>
+                                <Typography variant="h4" className={styles.addressName}>
+                                  {`${capitalizeStr(item.first_name)} ${capitalize(item.last_name)}`}
+                                </Typography>
+                                {item.is_default && (
+                                  <span className={styles.defaultBadge}>Default address</span>
+                                )}
+                              </div>
                             </Grid>
                             <Grid
                               item
@@ -120,10 +129,7 @@ const Address = () => {
                                   <Button
                                     variant="outlined"
                                     className={styles.btn}
-                                    style={{
-                                      border: "2px solid #FC68A2",
-                                      width: 125
-                                    }}
+                                    style={{ width: 125 }}
                                     onClick={() => handleDefault(item)}>
                                     <Typography variant="h4" className={styles.btnText}>
                                       Mark Default
@@ -133,13 +139,17 @@ const Address = () => {
                               )}
                               {/* Delete btn */}
                               <Grid item>
-                                <div className={styles.icon} onClick={() => setConfirmDelete(item)}>
+                                  <IconButton
+                                    aria-label={`Delete address for ${item.first_name} ${item.last_name}`}
+                                    className={`${styles.icon} ${styles.deleteIcon}`}
+                                    onClick={() => setConfirmDelete(item)}>
                                   <Image src={DeleteIcon} alt="Remove" />
-                                </div>
+                                  </IconButton>
                               </Grid>
                               {/* Edit btn */}
                               <Grid item>
-                                <div
+                                <IconButton
+                                  aria-label={`Edit address for ${item.first_name} ${item.last_name}`}
                                   className={styles.icon}
                                   onClick={() =>
                                     router.push({
@@ -150,16 +160,17 @@ const Address = () => {
                                     })
                                   }>
                                   <Image src={EditIcon} alt="Edit" />
-                                </div>
+                                </IconButton>
                               </Grid>
                             </Grid>
                           </Grid>
-                          <Grid item>{`${item.address_one}`}</Grid>
-                          <Grid item>{item.address_two}</Grid>
-                          <Grid item>{`${item.city}, ${item.state}`}</Grid>
-                          <Grid item>{`${item.country} - ${item.zip_code}`}</Grid>
-
-                          <Grid item>{`Phone: ${item.country_code}-${item.phone}`}</Grid>
+                          <div className={styles.addressDetails}>
+                            <div>{item.address_one}</div>
+                            {item.address_two && <div>{item.address_two}</div>}
+                            <div>{`${item.city}, ${item.state}`}</div>
+                            <div>{`${item.country} · ${item.zip_code}`}</div>
+                            <div>{`Phone: ${item.country_code} ${item.phone}`}</div>
+                          </div>
                         </Grid>
                       ))}
                       <DeleteModal
