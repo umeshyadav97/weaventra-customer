@@ -167,7 +167,7 @@ const CropModal = ({ imgSrc, open, handleClose, changeImage }) => {
                   <Grid item xs={12} sm={1} display="flex" alignItems="center">
                     <ZoomOut
                       style={{
-                        color: "#FD2B88",
+                        color: "var(--color-primary)",
                         cursor: "pointer"
                       }}
                       onClick={() => zoom > 1 && setZoom(zoom - 1)}
@@ -187,7 +187,7 @@ const CropModal = ({ imgSrc, open, handleClose, changeImage }) => {
                   <Grid itemxs={12} sm={1} display="flex" alignItems="center">
                     <ZoomIn
                       style={{
-                        color: "#FD2B88",
+                        color: "var(--color-primary)",
                         cursor: "pointer"
                       }}
                       onClick={() => zoom < 50 && setZoom(zoom + 1)}
@@ -200,7 +200,7 @@ const CropModal = ({ imgSrc, open, handleClose, changeImage }) => {
                   <Grid item>
                     <RotateLeft
                       style={{
-                        color: "#FD2B88",
+                        color: "var(--color-primary)",
                         cursor: "pointer"
                       }}
                       onClick={() => setRotation(rotation + 90)}
@@ -209,7 +209,7 @@ const CropModal = ({ imgSrc, open, handleClose, changeImage }) => {
                   <Grid item>
                     <RotateRight
                       style={{
-                        color: "#FD2B88",
+                        color: "var(--color-primary)",
                         cursor: "pointer"
                       }}
                       onClick={() => setRotation(rotation - 90)}

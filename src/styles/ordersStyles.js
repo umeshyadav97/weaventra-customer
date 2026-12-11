@@ -48,7 +48,7 @@ export const useStyles = makeStyles((theme) => ({
     fontFamily: "Inter Medium",
     fontize: "24px",
     cursor: "pointer",
-    color: "#a4b3cc",
+    color: "var(--color-text-muted)",
     textAlign: "end"
   },
 
@@ -263,7 +263,7 @@ export const useStyles = makeStyles((theme) => ({
   },
   muted_header: {
     fontFamily: "Inter Regular",
-    color: "#708099",
+    color: "var(--color-text-secondary)",
     fontSize: "14px",
     fontWeight: 400,
     lineHeight: "22px"
@@ -296,7 +296,7 @@ export const useStyles = makeStyles((theme) => ({
     fontFamily: "Inter Regular",
     fontWeight: 400,
     fontSize: "14px",
-    color: "#708099"
+    color: "var(--color-text-secondary)"
   },
   textAlignEnd: {
     textAlign: "end"
@@ -325,7 +325,7 @@ export const useStyles = makeStyles((theme) => ({
   },
   summary_header: {
     height: "46px",
-    backgroundColor: "#ecf1f9",
+    backgroundColor: "var(--color-surface-muted)",
     display: "grid",
     gridTemplateColumns: "1fr 0.7fr  0.7fr 1fr 1fr 1fr 1fr",
     padding: "10px 30px 10px 30px",
@@ -344,19 +344,19 @@ export const useStyles = makeStyles((theme) => ({
     fontWeight: 600,
     fontSize: "12px",
     lineHeight: "18px",
-    color: "#708099"
+    color: "var(--color-text-secondary)"
   },
   Address_text: {
     fontFamily: "Inter Regular",
     fontWeight: 400,
     fontSize: "12px",
-    color: "#242424"
+    color: "var(--color-text-primary)"
   },
   Agenda_Text: {
     fontFamily: "Inter Regular",
     fontWeight: 600,
     fontSize: "12px",
-    color: "#242424"
+    color: "var(--color-text-primary)"
   },
   summary_sub_heading: {
     fontFamily: "Inter Regular",
@@ -432,7 +432,7 @@ export const useStyles = makeStyles((theme) => ({
     }
   },
   cancel_reason: {
-    backgroundColor: "#f4f7fd",
+    backgroundColor: "var(--color-surface-muted)",
     borderRadius: "8px",
     height: "100px",
     padding: "20px 0px 20px 26px",

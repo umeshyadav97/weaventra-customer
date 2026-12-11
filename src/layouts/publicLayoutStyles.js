@@ -6,14 +6,14 @@ export const useStyles = () => {
   return {
     imageContainer: {
       height: "100%",
-      background: `#FFD5DA`,
+      background: "var(--color-background)",
       backgroundSize: "cover"
     },
     image: {
       width: "100%",
       height: "100%",
-      filter: "grayscale(100%)",
-      borderRadius: "12px"
+      filter: "none",
+      borderRadius: "var(--radius-lg)"
     },
     title: {
       color: theme.palette.text.main,

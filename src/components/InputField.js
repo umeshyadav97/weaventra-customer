@@ -5,7 +5,7 @@ const InputField = withStyles({
   root: (props) => ({
     "& .MuiOutlinedInput-root": {
       borderRadius: 8,
-      border: "1px solid #DFE7F5",
+      border: "1px solid var(--color-border)",
       paddingLeft: "8px"
     },
     "& .MuiFormHelperText-root": {

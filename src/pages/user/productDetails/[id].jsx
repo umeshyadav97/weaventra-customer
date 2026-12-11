@@ -1,9 +1,26 @@
 import useProductDetailsController from "@local/controllers/products-controllers/productDetails-controller"
-import { Box, Breadcrumbs, Button, Divider, Grid, Rating, Skeleton, Typography } from "@mui/material"
+import {
+  Box,
+  Breadcrumbs,
+  Button,
+  Divider,
+  Grid,
+  IconButton,
+  Rating,
+  Skeleton,
+  Stack,
+  Typography
+} from "@mui/material"
 import React, { useEffect } from "react"
 import { useStyles } from "@local/styles/Products/productDetails"
 import InputFieldHeading from "@local/components/InputFieldHeading"
-import { ArrowBackIos, ArrowForwardIos, CheckCircleOutlineRounded } from "@mui/icons-material"
+import {
+  AddRounded,
+  ArrowBackIos,
+  ArrowForwardIos,
+  CheckCircleOutlineRounded,
+  RemoveRounded
+} from "@mui/icons-material"
 import { capitalizeStr } from "@local/helpers/textUtils"
 import Wishlisted from "@local/assets/images/icons/WishlistSelected.svg"
 import Wishlist from "@local/assets/images/icons/WishlistIcon.svg"
@@ -46,6 +63,7 @@ const ProductDetails = () => {
     setsizeId,
     setvariantId,
     setColourId,
+    quantity,
     setQuantity,
     setAddedToCart,
     setAddedToWishlist,
@@ -98,14 +116,29 @@ const ProductDetails = () => {
   }, [variantId, sizeId, loading, productDetails.source])
 
   useEffect(() => {
-    if (!loading && productDetails.source !== "dummyjson" && addedToWishList && product && isLoggedIn) {
+    if (
+      !loading &&
+      productDetails.source !== "dummyjson" &&
+      addedToWishList &&
+      product &&
+      isLoggedIn
+    ) {
       if (!wishlist) handleChangewishList(product)
     }
     //eslint-disable-next-line
   }, [product, isLoggedIn, wishlist, loading, productDetails.source])
 
   useEffect(() => {
-    if (!loading && productDetails.source !== "dummyjson" && addedToCart && isLoggedIn && itemExist === false && sizeId && variantId && colourId) {
+    if (
+      !loading &&
+      productDetails.source !== "dummyjson" &&
+      addedToCart &&
+      isLoggedIn &&
+      itemExist === false &&
+      sizeId &&
+      variantId &&
+      colourId
+    ) {
       handleSaveToCart()
     }
     //eslint-disable-next-line
@@ -113,8 +146,11 @@ const ProductDetails = () => {
 
   if (loading) {
     return (
-      <Box role="status" aria-label="Loading product details" sx={{ maxWidth: 1440, mx: "auto", px: { xs: 2, md: 4 }, pb: 6 }}>
-        <PrimaryHeader title="Weaventra Seller" />
+      <Box
+        role="status"
+        aria-label="Loading product details"
+        sx={{ maxWidth: 1440, mx: "auto", px: { xs: 2, md: 4 }, pb: 6 }}>
+        <PrimaryHeader title="Weaventra Market" />
         <Skeleton animation="wave" width={180} height={24} sx={{ mt: 3, mb: 2 }} />
         <Grid container spacing={{ xs: 3, md: 5 }}>
           <Grid item xs={12} md={6}>
@@ -126,7 +162,11 @@ const ProductDetails = () => {
             <Grid container spacing={1} sx={{ mt: 1 }}>
               {[0, 1, 2, 3].map((item) => (
                 <Grid item xs={3} key={item}>
-                  <Skeleton animation="wave" variant="rounded" sx={{ aspectRatio: "1 / 1", borderRadius: 1 }} />
+                  <Skeleton
+                    animation="wave"
+                    variant="rounded"
+                    sx={{ aspectRatio: "1 / 1", borderRadius: 1 }}
+                  />
                 </Grid>
               ))}
             </Grid>
@@ -159,7 +199,7 @@ const ProductDetails = () => {
   if (productDetails.source === "dummyjson") {
     return (
       <Box className={classes.root}>
-        <PrimaryHeader title="Weaventra Seller" />
+        <PrimaryHeader title="Weaventra Market" />
         <Breadcrumbs aria-label="breadcrumb" sx={{ mt: 2 }}>
           <Typography className={classes.Link} onClick={() => router.push("/")}>
             Home
@@ -183,7 +223,7 @@ const ProductDetails = () => {
                     onClick={() => setCoverImage(image)}
                     sx={{
                       aspectRatio: "1 / 1",
-                      border: "1px solid #DFE7F5",
+                      border: "1px solid var(--color-border)",
                       borderRadius: 1,
                       cursor: "pointer",
                       overflow: "hidden"
@@ -213,14 +253,81 @@ const ProductDetails = () => {
               </Grid>
             </Grid>
             <Typography variant="h5" sx={{ mb: 2 }}>
-              ${productDetails.price}
+              ${Number(productDetails.price || 0).toFixed(2)}
             </Typography>
+            <Stack
+              direction={{ xs: "column", sm: "row" }}
+              spacing={2}
+              alignItems={{ xs: "flex-start", sm: "center" }}
+              sx={{ mb: 3 }}>
+              <Box>
+                <Typography variant="body2" sx={{ mb: 0.75, fontWeight: 600 }}>
+                  Quantity
+                </Typography>
+                <Stack
+                  direction="row"
+                  alignItems="center"
+                  sx={{ border: "1px solid var(--color-border)", borderRadius: 2 }}>
+                  <IconButton
+                    aria-label="Decrease quantity"
+                    disabled={Number(quantity) <= 1}
+                    onClick={() => setQuantity(Math.max(1, Number(quantity || 1) - 1))}>
+                    <RemoveRounded />
+                  </IconButton>
+                  <Typography
+                    aria-live="polite"
+                    sx={{ minWidth: 34, textAlign: "center", fontWeight: 600 }}>
+                    {Number(quantity) || 1}
+                  </Typography>
+                  <IconButton
+                    aria-label="Increase quantity"
+                    disabled={Number(quantity) >= Number(productDetails.stock || 1)}
+                    onClick={() =>
+                      setQuantity(
+                        Math.min(Number(productDetails.stock || 1), Number(quantity || 1) + 1)
+                      )
+                    }>
+                    <AddRounded />
+                  </IconButton>
+                </Stack>
+              </Box>
+              <Typography variant="body2" color="text.secondary">
+                {productDetails.stock > 0 ? `${productDetails.stock} available` : "Out of stock"}
+              </Typography>
+            </Stack>
+            <Grid container spacing={1.5} sx={{ mb: 3 }}>
+              <Grid item xs={12} sm={8}>
+                <Button
+                  variant="contained"
+                  size="large"
+                  fullWidth
+                  disabled={isClicked || !productDetails.stock}
+                  startIcon={<Image alt="" src={cartIcon} />}
+                  onClick={() => handleSaveToCart(Number(quantity) || 1)}
+                  sx={{ py: 1.5 }}>
+                  {cartFlag ? "Add More to Cart" : "Add to Cart"}
+                </Button>
+              </Grid>
+              <Grid item xs={12} sm={4}>
+                <Button
+                  variant="outlined"
+                  size="large"
+                  fullWidth
+                  startIcon={<Image alt="" src={wishlist ? Wishlisted : Wishlist} />}
+                  onClick={() => handleChangewishList(productDetails.id)}
+                  sx={{ height: "100%", minHeight: 52 }}>
+                  {wishlist ? "Saved" : "Wishlist"}
+                </Button>
+              </Grid>
+            </Grid>
             <Typography sx={{ mb: 3 }}>{productDetails.description}</Typography>
             <Divider sx={{ mb: 2 }} />
             <Grid container spacing={2}>
               <Grid item xs={6}>
                 <Typography className={classes.Heading}>Brand</Typography>
-                <Typography className={classes.SubHeading}>{productDetails.brand || "—"}</Typography>
+                <Typography className={classes.SubHeading}>
+                  {productDetails.brand || "—"}
+                </Typography>
               </Grid>
               <Grid item xs={6}>
                 <Typography className={classes.Heading}>Category</Typography>
@@ -497,6 +604,31 @@ const ProductDetails = () => {
                 )}
               </Grid>
 
+              <Stack direction="row" alignItems="center" spacing={2} sx={{ mb: 2 }}>
+                <Typography sx={{ fontWeight: 600 }}>Quantity</Typography>
+                <Stack
+                  direction="row"
+                  alignItems="center"
+                  sx={{ border: "1px solid var(--color-border)", borderRadius: 2 }}>
+                  <IconButton
+                    aria-label="Decrease quantity"
+                    disabled={Number(quantity) <= 1}
+                    onClick={() => setQuantity(Math.max(1, Number(quantity || 1) - 1))}>
+                    <RemoveRounded />
+                  </IconButton>
+                  <Typography
+                    aria-live="polite"
+                    sx={{ minWidth: 34, textAlign: "center", fontWeight: 600 }}>
+                    {Number(quantity) || 1}
+                  </Typography>
+                  <IconButton
+                    aria-label="Increase quantity"
+                    onClick={() => setQuantity(Math.min(99, Number(quantity || 1) + 1))}>
+                    <AddRounded />
+                  </IconButton>
+                </Stack>
+              </Stack>
+
               <Grid container spacing={2} mt={1} mb={2}>
                 <Grid item xs={12} sm={12} md={6} lg={6}>
                   {cartFlag === true || itemExist === true ? (
@@ -517,7 +649,9 @@ const ProductDetails = () => {
                       style={{ height: 52 }}
                       fullWidth
                       startIcon={<Image alt="cart" src={cartIcon} />}
-                      onClick={sizeFlag && colorFlag ? () => handleSaveToCart() : null}>
+                      onClick={
+                        sizeFlag && colorFlag ? () => handleSaveToCart(Number(quantity) || 1) : null
+                      }>
                       Add To Cart
                     </Button>
                   )}

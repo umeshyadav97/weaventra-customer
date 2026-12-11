@@ -87,7 +87,7 @@ export const useStyles = makeStyles((theme) => ({
     textAlign: "center",
     padding: "11px 30px 13px",
     color: theme.palette.text.main,
-    backgroundColor: "#f4f7fd"
+    backgroundColor: "var(--color-surface-muted)"
   },
 
   left: {
@@ -234,7 +234,7 @@ export const useStyles = makeStyles((theme) => ({
   },
   helper: {
     // color: "#ff0040",
-    color: "#f36666 ",
+    color: "var(--color-error) ",
     fontSize: "14px",
     fontFamily: "Inter Medium"
   },
@@ -322,10 +322,10 @@ export const useStyles = makeStyles((theme) => ({
     borderLeft: `8px solid ${theme.palette.secondary.main}`,
     borderTopLeftRadius: "8px",
     borderBottomLeftRadius: "8px",
-    borderBlock: "1px solid #FC68A2",
+    borderBlock: "1px solid var(--color-primary)",
     borderRadius: "8px",
-    borderRight: "1px solid #FC68A2",
-    backgroundColor: "#f4f7fd"
+    borderRight: "1px solid var(--color-primary)",
+    backgroundColor: "var(--color-surface-muted)"
   },
   active: {
     borderLeft: `8px solid ${theme.palette.secondary.main}`,
@@ -340,7 +340,7 @@ export const useStyles = makeStyles((theme) => ({
     borderBlock: "1px solid #dfe7f5",
     borderRadius: "8px",
     borderRight: "1px solid #dfe7f5",
-    backgroundColor: "#f4f7fd"
+    backgroundColor: "var(--color-surface-muted)"
   },
   chosen_payment: {
     marginTop: "30px"

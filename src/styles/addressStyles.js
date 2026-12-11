@@ -77,7 +77,7 @@ export const useStyles = makeStyles((theme) => ({
   icon: {
     border: `1px solid ${theme.palette.text.lightgrey}`,
     borderRadius: "8px",
-    backgroundColor: "#f4f7fd",
+    backgroundColor: "var(--color-surface-muted)",
     cursor: "pointer",
     padding: "8px 8px 5px 8px"
   },

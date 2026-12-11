@@ -1,161 +1,105 @@
-// default app theme and colors
+// One token source feeds both the MUI palette and CSS custom properties.
+export const designTokens = {
+  "--color-primary": "#123F32",
+  "--color-primary-hover": "#0B3026",
+  "--color-primary-light": "#EAF1EC",
+  "--color-secondary": "#B94E2B",
+  "--color-accent": "#D5A45B",
+  "--color-background": "#F8F1E7",
+  "--color-surface": "#FFFFFF",
+  "--color-surface-muted": "#EAF1EC",
+  "--color-text-primary": "#202923",
+  "--color-text-secondary": "#68736D",
+  "--color-text-muted": "#89928C",
+  "--color-border": "#E8E2D8",
+  "--color-success": "#237A50",
+  "--color-success-light": "#E8F3EC",
+  "--color-error": "#C43D35",
+  "--color-error-light": "#FBEBEA",
+  "--color-warning": "#D5A45B",
+  "--color-warning-light": "#FBF3E4",
+  "--color-focus": "#B94E2B",
+  "--font-family-base": '"Inter", sans-serif',
+  "--font-size-xs": "0.75rem",
+  "--font-size-sm": "0.875rem",
+  "--font-size-md": "1rem",
+  "--font-size-lg": "1.25rem",
+  "--font-weight-regular": 400,
+  "--font-weight-medium": 500,
+  "--font-weight-semibold": 600,
+  "--font-weight-bold": 700,
+  "--spacing-xs": "0.5rem",
+  "--spacing-sm": "0.75rem",
+  "--spacing-md": "1rem",
+  "--spacing-lg": "1.5rem",
+  "--spacing-xl": "2rem",
+  "--radius-sm": "6px",
+  "--radius-md": "10px",
+  "--radius-lg": "14px",
+  "--radius-xl": "20px",
+  "--shadow-sm": "0 1px 3px rgba(32, 41, 35, 0.07)",
+  "--shadow-md": "0 6px 18px rgba(32, 41, 35, 0.09)",
+  "--shadow-lg": "0 16px 40px rgba(32, 41, 35, 0.13)",
+  "--motion-fast": "160ms ease",
+  "--motion-standard": "220ms ease"
+}
+
 export const defaultTheme = {
   palette: {
-    primary: {
-      main: "#FD2B88"
-    },
-    secondary: {
-      main: "#FC68A2"
-    },
-    error: {
-      main: "#FF0040"
-    },
-    success: {
-      main: "#00D498"
-    },
-    warning: {
-      main: "#FFc107"
-    },
-    background: {
-      main: "#FFFFFF",
-      default: "#FFFFFF"
-    },
+    primary: { main: designTokens["--color-primary"], light: designTokens["--color-primary-light"], dark: designTokens["--color-primary-hover"], contrastText: "#FFFFFF" },
+    secondary: { main: designTokens["--color-secondary"], light: designTokens["--color-accent"], dark: "#8F3A20", contrastText: "#FFFFFF" },
+    error: { main: designTokens["--color-error"], light: designTokens["--color-error-light"], dark: "#982B25", contrastText: "#FFFFFF" },
+    success: { main: designTokens["--color-success"], light: designTokens["--color-success-light"], dark: "#185D3B", contrastText: "#FFFFFF" },
+    warning: { main: designTokens["--color-warning"], light: designTokens["--color-warning-light"], dark: "#A87932", contrastText: designTokens["--color-text-primary"] },
+    background: { main: designTokens["--color-background"], default: designTokens["--color-background"], paper: designTokens["--color-surface"] },
     text: {
-      main: "#242424",
-      white: "#FFFFFF",
-      grey: "#708099",
-      lightgrey: "#DFE7F5",
-      pinktext: "#FC68A2",
-      muted: "#a4b3cc"
-    }
+      primary: designTokens["--color-text-primary"], secondary: designTokens["--color-text-secondary"],
+      main: designTokens["--color-text-primary"], white: "#FFFFFF", grey: designTokens["--color-text-secondary"],
+      lightgrey: designTokens["--color-border"], pinktext: designTokens["--color-primary"], muted: designTokens["--color-text-muted"]
+    },
+    divider: designTokens["--color-border"]
   },
   typography: {
-    fontFamily: "Inter",
-    h1: {
-      fontSize: 54,
-      lineHeight: 74 / 34,
-      fontWeight: 600
-    },
-    h2: {
-      fontSize: 46,
-      lineHeight: 68 / 30,
-      fontWeight: 600
-    },
-    h3: {
-      fontSize: 32,
-      lineHeight: 48 / 26,
-      fontWeight: 600
-    },
-    h4: {
-      fontSize: 28,
-      lineHeight: 40 / 24,
-      fontWeight: 500
-    },
-    h5: {
-      fontSize: 18,
-      lineHeight: 24 / 20,
-      fontWeight: 500
-    },
-    h6: {
-      fontSize: 14,
-      lineHeight: 24 / 18,
-      fontWeight: 500
-    },
-    heading1: {
-      fontSize: "1.25rem",
-      lineHeight: 2.2,
-      fontWeight: 600
-    },
-    subhead: {
-      fontSize: "0.75rem",
-      fontFamily: "Inter SemiBold",
-      lineHeight: 17 / 12,
-      fontWeight: 500
-    },
-    heading2: {
-      fontSize: "1.125rem",
-      lineHeight: 1.2,
-      fontWeight: 600
-    },
-    heading3: {
-      fontSize: "1rem",
-      lineHeight: 1.2,
-      fontWeight: 600
-    },
-    heading4: {
-      fontSize: "0.87rem",
-      lineHeight: 1,
-      fontWeight: 600
-    },
-    p1: {
-      fontFamily: "Inter Medium",
-      fontSize: "1rem",
-      lineHeight: 1.2,
-      fontWeight: 500
-    },
-    p2: {
-      fontFamily: "Inter Medium",
-      fontSize: "0.87rem",
-      lineHeight: 22 / 14,
-      fontWeight: 500
-    },
-    p3: {
-      fontFamily: "Inter Medium",
-      fontSize: "0.75rem",
-      lineHeight: 17 / 12,
-      fontWeight: 500
-    },
-    button: {
-      fontSize: 14,
-      lineHeight: 18 / 13,
-      letterSpacing: 0.2,
-      fontWeight: 500,
-      textTransform: "unset"
-    },
-    c1: {
-      fontFamily: "Inter Regular",
-      fontSize: "1rem",
-      lineHeight: 20 / 13,
-      fontWeight: 400
-    },
-    c2: {
-      fontFamily: "Inter Regular",
-      fontSize: "0.87rem",
-      lineHeight: 17 / 12,
-      fontWeight: 400
-    },
-    c3: {
-      fontFamily: "Inter Regular",
-      fontSize: "0.75rem",
-      lineHeight: 17 / 12,
-      fontWeight: 400
-    },
-    label: {
-      fontFamily: "Inter SemiBold",
-      fontSize: 11,
-      lineHeight: 15 / 11,
-      fontWeight: 600
-    },
-    heading: {
-      fontFamily: "Inter",
-      fontWeight: 700,
-      fontSize: "3rem"
-    },
-    displayTagLine: {
-      fontFamily: "Inter",
-      fontSize: "0.875rem",
-      fontWeight: 500,
-      color: "#708099"
-    },
-    title: {
-      fontFamily: "Inter",
-      fontSize: "0.875rem",
-      fontWeight: 600
-    }
+    fontFamily: '"Inter", sans-serif',
+    h1: { fontSize: 54, lineHeight: 1.15, fontWeight: 700 },
+    h2: { fontSize: 46, lineHeight: 1.2, fontWeight: 700 },
+    h3: { fontSize: 32, lineHeight: 1.25, fontWeight: 600 },
+    h4: { fontSize: 28, lineHeight: 1.3, fontWeight: 600 },
+    h5: { fontSize: 18, lineHeight: 1.4, fontWeight: 600 },
+    h6: { fontSize: 14, lineHeight: 1.5, fontWeight: 600 },
+    heading1: { fontSize: "1.25rem", lineHeight: 1.5, fontWeight: 600 },
+    subhead: { fontSize: "0.75rem", lineHeight: 1.42, fontWeight: 600 },
+    heading2: { fontSize: "1.125rem", lineHeight: 1.3, fontWeight: 600 },
+    heading3: { fontSize: "1rem", lineHeight: 1.35, fontWeight: 600 },
+    heading4: { fontSize: "0.87rem", lineHeight: 1.35, fontWeight: 600 },
+    p1: { fontSize: "1rem", lineHeight: 1.5, fontWeight: 500 },
+    p2: { fontSize: "0.87rem", lineHeight: 1.5, fontWeight: 500 },
+    p3: { fontSize: "0.75rem", lineHeight: 1.5, fontWeight: 500 },
+    button: { fontSize: 14, lineHeight: 1.4, letterSpacing: 0.1, fontWeight: 600, textTransform: "none" },
+    c1: { fontSize: "1rem", lineHeight: 1.5, fontWeight: 400 },
+    c2: { fontSize: "0.87rem", lineHeight: 1.5, fontWeight: 400 },
+    c3: { fontSize: "0.75rem", lineHeight: 1.5, fontWeight: 400 },
+    label: { fontSize: 11, lineHeight: 1.4, fontWeight: 600 },
+    heading: { fontWeight: 700, fontSize: "3rem", lineHeight: 1.1 },
+    displayTagLine: { fontSize: "1rem", fontWeight: 400, lineHeight: 1.7, color: designTokens["--color-text-secondary"] },
+    title: { fontSize: "0.875rem", fontWeight: 600 }
   },
-  shadows: ["1", "2", "3", "4", "none"],
-  overrides: {},
-  muted_text: {
-    color: "708099"
+  shape: { borderRadius: 10 },
+  shadows: ["none", "0 1px 2px rgba(32,41,35,.06)", "0 4px 12px rgba(32,41,35,.08)", "0 8px 24px rgba(32,41,35,.1)", ...Array(21).fill("0 8px 24px rgba(32,41,35,.1)")],
+  components: {
+    MuiCssBaseline: { styleOverrides: { body: { backgroundColor: "var(--color-background)", color: "var(--color-text-primary)" } } },
+    MuiButton: { styleOverrides: { root: { borderRadius: 9, boxShadow: "none", textTransform: "none", fontWeight: 600, transition: "all var(--motion-fast)" }, containedPrimary: { "&:hover": { backgroundColor: "var(--color-primary-hover)", boxShadow: "var(--shadow-sm)" } } } },
+    MuiPaper: { styleOverrides: { root: { backgroundImage: "none" }, rounded: { borderRadius: 12 } } },
+    MuiCard: { styleOverrides: { root: { border: "1px solid var(--color-border)", borderRadius: 14, boxShadow: "var(--shadow-sm)" } } },
+    MuiOutlinedInput: { styleOverrides: { root: { borderRadius: 9, "&:hover .MuiOutlinedInput-notchedOutline": { borderColor: "var(--color-primary)" }, "&.Mui-focused .MuiOutlinedInput-notchedOutline": { borderColor: "var(--color-primary)", borderWidth: 2 } }, notchedOutline: { borderColor: "var(--color-border)" } } },
+    MuiInputLabel: { styleOverrides: { root: { color: "var(--color-text-secondary)", "&.Mui-focused": { color: "var(--color-primary)" } } } },
+    MuiCheckbox: { styleOverrides: { root: { color: "var(--color-text-muted)", "&.Mui-checked": { color: "var(--color-primary)" } } } },
+    MuiRadio: { styleOverrides: { root: { color: "var(--color-text-muted)", "&.Mui-checked": { color: "var(--color-primary)" } } } },
+    MuiTableCell: { styleOverrides: { root: { borderColor: "var(--color-border)" }, head: { color: "var(--color-text-secondary)", fontWeight: 600, backgroundColor: "var(--color-surface-muted)" } } },
+    MuiMenu: { styleOverrides: { paper: { border: "1px solid var(--color-border)", borderRadius: 10, boxShadow: "var(--shadow-md)" } } },
+    MuiDialog: { styleOverrides: { paper: { borderRadius: 16, boxShadow: "var(--shadow-lg)" } } },
+    MuiTabs: { styleOverrides: { indicator: { backgroundColor: "var(--color-primary)" } } },
+    MuiTab: { styleOverrides: { root: { textTransform: "none", fontWeight: 600, "&.Mui-selected": { color: "var(--color-primary)" } } } },
+    MuiChip: { styleOverrides: { root: { borderRadius: 8, fontWeight: 600 } } }
   }
 }

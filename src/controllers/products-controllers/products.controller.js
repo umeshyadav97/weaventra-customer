@@ -23,9 +23,10 @@ const mapDummyProduct = (product) => ({
 })
 
 const getDummyProducts = async ({ skip, category, sortValue }) => {
-  const endpoint = category && category !== "all"
-    ? `${DUMMY_PRODUCTS_URL}/category/${encodeURIComponent(category)}`
-    : DUMMY_PRODUCTS_URL
+  const endpoint =
+    category && category !== "all"
+      ? `${DUMMY_PRODUCTS_URL}/category/${encodeURIComponent(category)}`
+      : DUMMY_PRODUCTS_URL
   const params = new URLSearchParams({ limit: String(DUMMY_PAGE_SIZE), skip: String(skip) })
   const sorting = {
     2: ["price", "desc"],
@@ -84,7 +85,23 @@ const useProductsConstroller = () => {
   const WishlistModel = useWishlistModel()
 
   const fetchCategory = async () => {
-    setCategory([{ title: "All", tab: "all", id: "all" }])
+    const allCategory = { title: "All", tab: "all", id: "all" }
+    try {
+      const response = await fetch(`${DUMMY_PRODUCTS_URL}/category-list`)
+      if (!response.ok) throw new Error(`Category request failed with status ${response.status}`)
+      const categories = await response.json()
+      setCategory([
+        allCategory,
+        ...categories.map((categoryName) => ({
+          title: categoryName.replace(/-/g, " ").replace(/\b\w/g, (letter) => letter.toUpperCase()),
+          tab: categoryName,
+          id: categoryName
+        }))
+      ])
+    } catch (error) {
+      console.error("Failed to fetch product categories:", error)
+      setCategory([allCategory])
+    }
     setActiveTab("all")
   }
 
@@ -200,7 +217,14 @@ const useProductsConstroller = () => {
   {
     /*fetch products for first page */
   }
-  const fetchProducts = async (Filter, subCategoryId, sizeId, colorId, selectedSortValue, selectedCategory) => {
+  const fetchProducts = async (
+    Filter,
+    subCategoryId,
+    sizeId,
+    colorId,
+    selectedSortValue,
+    selectedCategory
+  ) => {
     setProductsLoading(true)
     try {
       const response = await getDummyProducts({

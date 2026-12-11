@@ -60,7 +60,7 @@ const DropdownRange = ({
     <div
       className={{
         boxSizing: "border-box",
-        border: "1px solid #DFE7F5",
+        border: "1px solid var(--color-border)",
         padding: "30px 20px",
         backgroundColor: "#FFFFFF",
         boxShadow: "0 6px 14px 0 rgba(149,157,171,0.4)",

@@ -113,10 +113,10 @@ const SavedCards = ({
                               type="submit"
                               style={{
                                 color: isDisabled ? "#A4B3CC" : "#FFFFFF",
-                                background: isDisabled ? "#DFE7F5" : "#FC68A2",
-                                border: isDisabled ? "2px solid #DFE7F5" : "2px solid #FC68A2",
+                                background: isDisabled ? "var(--color-border)" : "var(--color-primary)",
+                                border: isDisabled ? "2px solid var(--color-border)" : "2px solid var(--color-primary)",
                                 "&:hover": {
-                                  background: isDisabled ? "#DFE7F5" : "#FC68A2",
+                                  background: isDisabled ? "var(--color-border)" : "var(--color-primary)",
                                   boxShadow: "0 0 15px 0 rgba(0,0,0,0.22)"
                                 }
                               }}

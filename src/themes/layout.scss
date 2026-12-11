@@ -8,9 +8,7 @@ body {
 }
 body {
   min-height: 100%; /* force the BODY element to match the height of the HTML element */
-  background-color:"white"
-
-  ;
+  background-color: var(--color-background);
   font-family: "Inter", sans-serif, Arial, Verdana, Tahoma; //set default font
   padding: 0;
   margin: 0;
@@ -49,6 +47,4 @@ body {
   margin-right: 10px;
 }
 
-.MuiPaper-rounded {
-  border-radius: 8px !important;
-}
+.MuiPaper-rounded { border-radius: var(--radius-md) !important; }

@@ -1,5 +1,5 @@
 import MenuIcon from "@mui/icons-material/Menu"
-import { Grid, ListItemIcon, Menu, MenuItem } from "@mui/material"
+import { Button, Grid, ListItemIcon, Menu, MenuItem } from "@mui/material"
 import Box from "@mui/material/Box"
 import CssBaseline from "@mui/material/CssBaseline"
 import Divider from "@mui/material/Divider"
@@ -90,7 +90,7 @@ function PrimaryHeader(props) {
   const drawer = (
     <Box onClick={handleDrawerToggle} sx={{ textAlign: "center" }}>
       <Typography variant="h6" sx={{ my: 2 }}>
-        Weaventra Seller
+        {props.title}
       </Typography>
       <Divider />
       {isLoggedIn ? (
@@ -145,14 +145,26 @@ function PrimaryHeader(props) {
               sx={{ mr: 2, display: { md: "none" } }}>
               <MenuIcon />
             </IconButton>
-            <Typography
-              variant="heading1"
-              component="div"
-              color={theme.palette.text.pinktext}
-              sx={{ flexGrow: 1, display: { md: "block" }, cursor: "pointer" }}
-              onClick={() => navigate("/")}>
-              {props.title}
-            </Typography>
+            <Box
+              onClick={() => navigate("/")}
+              role="link"
+              tabIndex={0}
+              aria-label={`${props.title} home`}
+              sx={{ display: "flex", alignItems: "center", gap: 1, flexGrow: 1, cursor: "pointer", minWidth: 0 }}>
+              <Box
+                component="img"
+                src="/images/brand/weaventra-mark.png"
+                alt=""
+                sx={{ width: { xs: 32, sm: 38 }, height: { xs: 32, sm: 38 }, objectFit: "contain", flex: "0 0 auto" }}
+              />
+              <Typography
+                variant="heading1"
+                component="span"
+                color={theme.palette.primary.main}
+                sx={{ display: { md: "block" }, cursor: "pointer", fontWeight: 700, whiteSpace: "nowrap", fontSize: { xs: ".95rem", sm: "1.25rem" } }}>
+                {props.title}
+              </Typography>
+            </Box>
           </Toolbar>
         </Grid>
         <Grid item xs={5} sm={7} sx={{ pr: 2, display: "flex", alignItems: "center" }}>
@@ -171,7 +183,7 @@ function PrimaryHeader(props) {
                               height: "18px",
                               width: "18px",
                               border: "1px solid #FFFFFF",
-                              backgroundColor: "#FC68A2",
+                              backgroundColor: "var(--color-primary)",
                               textAlign: "center",
                               marginLeft: "12px",
                               position: "absolute",
@@ -217,7 +229,7 @@ function PrimaryHeader(props) {
                               height: "18px",
                               width: "18px",
                               border: "1px solid #FFFFFF",
-                              backgroundColor: "#FC68A2",
+                              backgroundColor: "var(--color-primary)",
                               textAlign: "center",
                               marginLeft: "12px",
                               position: "absolute",
@@ -256,7 +268,7 @@ function PrimaryHeader(props) {
                               height: "18px",
                               width: "18px",
                               border: "1px solid #FFFFFF",
-                              backgroundColor: "#FC68A2",
+                              backgroundColor: "var(--color-primary)",
                               textAlign: "center",
                               marginLeft: "12px",
                               position: "absolute",
@@ -307,28 +319,25 @@ function PrimaryHeader(props) {
                   spacing={1}
                   justifyContent="flex-end">
                   <Grid item>
-                    <Typography
-                      variant="p1"
-                      sx={{ cursor: "pointer" }}
-                      color={theme.palette.text.pinktext}
-                      onClick={() => navigate("/auth/login")}>
+                    <Button
+                      variant="text"
+                      onClick={() => navigate("/auth/login")}
+                      sx={{ color: "var(--color-text-primary)", px: 1.5 }}>
                       Sign In
+                    </Button>
+                  </Grid>
+                  <Grid item>
+                    <Typography variant="p1" sx={{ color: "var(--color-border)" }}>
+                      |
                     </Typography>
                   </Grid>
                   <Grid item>
-                    <Typography variant="p1" color={theme.palette.text.pinktext}>
-                      {" "}
-                      /{" "}
-                    </Typography>
-                  </Grid>
-                  <Grid item>
-                    <Typography
-                      sx={{ cursor: "pointer" }}
-                      color={theme.palette.text.pinktext}
-                      variant="p1"
-                      onClick={() => navigate("/auth/signup")}>
+                    <Button
+                      variant="contained"
+                      onClick={() => navigate("/auth/signup")}
+                      sx={{ px: 2.25, py: 1, borderRadius: 2.5 }}>
                       Sign Up
-                    </Typography>
+                    </Button>
                   </Grid>
                 </Grid>
               </React.Fragment>

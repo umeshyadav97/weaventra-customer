@@ -69,7 +69,7 @@ const ShippingAddress = ({
                   className={styles.address_card}
                   key={item.id}
                   style={{
-                    border: item.id === addressId ? "2px solid #FC68A2" : "",
+                    border: item.id === addressId ? "2px solid var(--color-primary)" : "",
                     borderRadius: item.id === addressId ? "8px" : ""
                   }}>
                   <Grid item container xs={1}>

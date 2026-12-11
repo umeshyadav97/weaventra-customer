@@ -4,6 +4,14 @@ require("dotenv").config({
 
 module.exports = {
   reactStrictMode: true,
+  modularizeImports: {
+    "@mui/material": {
+      transform: "@mui/material/{{member}}"
+    },
+    "@mui/icons-material": {
+      transform: "@mui/icons-material/{{member}}"
+    }
+  },
   env: {
     NEXT_PUBLIC_ENV: process.env.NEXT_PUBLIC_ENV,
     NEXT_PUBLIC_API_URL: process.env.NEXT_PUBLIC_API_URL

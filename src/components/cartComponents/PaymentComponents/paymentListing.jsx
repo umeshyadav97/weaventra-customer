@@ -252,10 +252,10 @@ const PaymentListing = ({
                   type="submit"
                   style={{
                     color: !cardComplete || sending ? "#A4B3CC" : "#FFFFFF",
-                    background: !cardComplete || sending ? "#DFE7F5" : "#FC68A2",
-                    border: !cardComplete || sending ? "2px solid #DFE7F5" : "2px solid #FC68A2",
+                    background: !cardComplete || sending ? "var(--color-border)" : "var(--color-primary)",
+                    border: !cardComplete || sending ? "2px solid var(--color-border)" : "2px solid var(--color-primary)",
                     "&:hover": {
-                      background: !cardComplete || sending ? "#DFE7F5" : "#FC68A2",
+                      background: !cardComplete || sending ? "var(--color-border)" : "var(--color-primary)",
                       boxShadow: "0 0 15px 0 rgba(0,0,0,0.22)"
                     },
                     marginTop: 20,

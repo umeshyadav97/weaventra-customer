@@ -44,8 +44,9 @@ export const useStyles = () => {
       "& .MuiDrawer-paper": {
         margin: "8px",
         marginBottom: "66px",
-        background: theme.palette.background.secondary,
-        borderRadius: "5px",
+        background: theme.palette.background.paper,
+        border: `1px solid ${theme.palette.divider}`,
+        borderRadius: 12,
         width: drawerWidth - 16,
         boxSizing: "border-box",
         height: "98vh"
@@ -55,7 +56,7 @@ export const useStyles = () => {
       color: theme.palette.text.main
     },
     divider: {
-      border: `1px solid rgba(255, 255, 255, 0.1)`,
+      border: `1px solid ${theme.palette.divider}`,
       marginBottom: "21px"
     },
     activeListItem: {
@@ -63,17 +64,17 @@ export const useStyles = () => {
       backgroundColor: theme.palette.primary.main,
       width: "90%",
       margin: "auto",
-      borderRadius: "5px",
+      borderRadius: 8,
       padding: "16px",
       "&:hover": {
-        backgroundColor: theme.palette.secondary.main
+        backgroundColor: theme.palette.primary.dark
       }
     },
     listItem: {
       color: theme.palette.text.main,
       width: "90%",
       margin: "auto",
-      borderRadius: "5px",
+      borderRadius: 8,
       padding: "16px"
     },
     listItemText: {

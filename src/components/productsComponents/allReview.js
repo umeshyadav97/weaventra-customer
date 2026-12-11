@@ -374,7 +374,7 @@ const ReviewCart = (props) => {
                         style={{
                           height: "180px",
                           maxWidth: "180px",
-                          border: "1px solid #DFE7F5",
+                          border: "1px solid var(--color-border)",
                           borderRadius: "8px"
                         }}>
                         <Image
@@ -401,7 +401,7 @@ const ReviewCart = (props) => {
         item
         xs={12}
         style={{
-          border: "1px dashed #DFE7F5",
+          border: "1px dashed var(--color-border)",
           marginBottom: "38.25px",
           marginTop: "38.25px"
         }}></Grid>
@@ -465,7 +465,7 @@ const useStyles = makeStyles((theme) => ({
   },
 
   SubHeading: {
-    color: "#242424",
+    color: "var(--color-text-primary)",
     fontSize: "16px",
     fontWeight: 500,
     letterSpacing: 0,
@@ -476,12 +476,12 @@ const useStyles = makeStyles((theme) => ({
     marginTop: "-10px",
     padding: "0px 40px 0px 40px",
     borderRadius: "8px",
-    backgroundColor: "#242424",
+    backgroundColor: "var(--color-text-primary)",
     color: "#FFFFFF",
     fontSize: "18px",
     fontWeight: 600,
     "&:hover": {
-      background: "#242424"
+      background: "var(--color-text-primary)"
     }
   }
 }))

@@ -51,7 +51,7 @@ export const useStyles = makeStyles((theme) => ({
   },
   Heading: {
     textTransform: "capitalize",
-    color: "#242424",
+    color: "var(--color-text-primary)",
     fontSize: "18px",
     fontWeight: 600,
     letterSpacing: 0,
@@ -60,7 +60,7 @@ export const useStyles = makeStyles((theme) => ({
   },
   SubHeading: {
     textTransform: "capitalize",
-    color: "#242424",
+    color: "var(--color-text-primary)",
     fontSize: "16px",
     letterSpacing: 0,
     lineHeight: "24px",

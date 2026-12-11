@@ -52,7 +52,7 @@ const footerRow1 = [
     id: 1,
     img: OriginalIcon,
     text1: "100 % ORIGINAL ",
-    text2: "products at seller.com"
+    text2: "products on Weaventra"
   }
 ]
 
@@ -108,7 +108,7 @@ const Footer = () => {
           <Grid item>
             <Typography variant="h4" className={styles.links} noWrap>
               &#169;
-              {`${YEAR || "2021"} Seller, Inc. All Rights Reserved`}
+              {`${YEAR || "2021"} Weaventra. All Rights Reserved`}
             </Typography>
           </Grid>
         </Grid>

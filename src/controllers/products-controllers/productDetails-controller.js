@@ -122,13 +122,65 @@ const useProductDetailsController = () => {
     }
   }
 
-  const handleSaveToCart = async (quantity) => {
+  const handleSaveToCart = async (selectedQuantity = quantity) => {
     setIsClicked(true)
+    if (productDetails.source === "dummyjson") {
+      try {
+        const cartKey = "weaventra_market_cart"
+        const storedItems = JSON.parse(localStorage.getItem(cartKey) || "[]")
+        const items = Array.isArray(storedItems) ? storedItems : []
+        const productId = productDetails.id
+        const maxStock = Number(productDetails.stock) || Infinity
+        const safeQuantity = Math.min(maxStock, Math.max(1, Number(selectedQuantity) || 1))
+        const existingIndex = items.findIndex((item) => item.product === productId)
+
+        if (existingIndex >= 0) {
+          const existingItem = items[existingIndex]
+          const nextQuantity = Math.min(
+            productDetails.stock || Infinity,
+            (Number(existingItem.quantity) || 0) + safeQuantity
+          )
+          const updatedItem = {
+            ...existingItem,
+            quantity: nextQuantity,
+            sub_total: nextQuantity * Number(productDetails.price || 0)
+          }
+          items[existingIndex] = updatedItem
+        } else {
+          items.push({
+            id: `dummyjson-${productId}`,
+            product: productId,
+            quantity: safeQuantity,
+            sub_total: safeQuantity * Number(productDetails.price || 0),
+            selected_size: "Standard",
+            colour: "Default",
+            is_marketplace_product: true,
+            product_details: {
+              title: productDetails.title,
+              cover_image_url: productDetails.cover_image_url
+            }
+          })
+        }
+
+        localStorage.setItem(cartKey, JSON.stringify(items))
+        const itemCount = items.reduce((count, item) => count + (Number(item.quantity) || 0), 0)
+        UserState.cart_count(itemCount)
+        setCartFlag(true)
+        Toast.success(`${productDetails.title} added to your cart`)
+      } catch (error) {
+        console.error("Failed to add DummyJSON product to cart:", error)
+        Toast.error("Could not add this product to your cart. Please try again.")
+      } finally {
+        setIsClicked(false)
+      }
+      return
+    }
+
     const payload = {
       product: productDetails?.id,
       size: sizeId,
       variant: variantId,
-      quantity: quantity
+      quantity: selectedQuantity
     }
     if (isLoggedIn) {
       if (sizeId && variantId) {
@@ -173,6 +225,38 @@ const useProductDetailsController = () => {
   }
 
   const handleChangewishList = async (id) => {
+    if (productDetails.source === "dummyjson") {
+      try {
+        const wishlistKey = "weaventra_market_wishlist"
+        const storedProducts = JSON.parse(localStorage.getItem(wishlistKey) || "[]")
+        const products = Array.isArray(storedProducts) ? storedProducts : []
+
+        if (wishlist) {
+          const updatedProducts = products.filter((item) => item.id !== id)
+          localStorage.setItem(wishlistKey, JSON.stringify(updatedProducts))
+          setWishlistFlag(false)
+          Toast.success("Product removed from your wishlist")
+        } else {
+          const exists = products.some((item) => item.id === id)
+          if (!exists) {
+            products.push({
+              id,
+              title: productDetails.title,
+              price: productDetails.price,
+              image: productDetails.cover_image_url
+            })
+          }
+          localStorage.setItem(wishlistKey, JSON.stringify(products))
+          setWishlistFlag(true)
+          Toast.success("Product added to your wishlist")
+        }
+      } catch (error) {
+        console.error("Failed to update DummyJSON wishlist:", error)
+        Toast.error("Could not update your wishlist. Please try again.")
+      }
+      return
+    }
+
     if (isLoggedIn) {
       if (wishlist === false) {
         try {

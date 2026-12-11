@@ -38,7 +38,7 @@ a:hover {
 }
 
 .text-muted {
-  color: #82889c;
+  color: var(--color-text-secondary);
 }
 
 .p1 {
@@ -84,9 +84,9 @@ a:hover {
 
 .MuiBreadcrumbs-li > .MuiTypography-colorPrimary {
   text-decoration: underline;
-  color: #fc68a2 !important;
+  color: var(--color-primary) !important;
 }
 
 .text-primary {
-  color: rgb(252, 104, 162);
+  color: var(--color-primary);
 }

@@ -7,7 +7,8 @@ import FilterIcon from "@local/assets/images/icons/FilterIconGrey.svg"
 import Image from "next/image"
 import MultiSelectCheckBox from "@local/components/MultiSelectCheckBox"
 import MultiSelectChip from "@local/components/MultiSelectChip"
-import { ExpandMore, ExpandLess } from "@mui/icons-material"
+import ExpandMore from "@mui/icons-material/ExpandMore"
+import ExpandLess from "@mui/icons-material/ExpandLess"
 import DropdownRange from "@local/components/DropDownRange"
 
 const ProductFilter = ({

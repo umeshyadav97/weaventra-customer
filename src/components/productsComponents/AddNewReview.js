@@ -420,7 +420,7 @@ const styles = (theme) => ({
     position: "absolute",
     right: theme.spacing(2),
     top: theme.spacing(2),
-    color: "#242424"
+    color: "var(--color-text-primary)"
   }
 })
 const useStyles = makeStyles((theme) => ({
@@ -428,12 +428,12 @@ const useStyles = makeStyles((theme) => ({
     height: "48px",
     padding: "0px 25px 0px 25px",
     borderRadius: "8px",
-    backgroundColor: "#242424",
+    backgroundColor: "var(--color-text-primary)",
     color: "#FFFFFF",
     fontSize: "18px",
     fontWeight: 600,
     "&:hover": {
-      background: "#242424"
+      background: "var(--color-text-primary)"
     },
     root: {
       width: 200,
@@ -441,7 +441,7 @@ const useStyles = makeStyles((theme) => ({
       alignItems: "center"
     },
     subHeading: {
-      color: "#708099",
+      color: "var(--color-text-secondary)",
       fontSize: "16px"
     }
   },
@@ -473,7 +473,7 @@ const useStyles = makeStyles((theme) => ({
     boxSizing: "borderBox",
     height: "105px",
     width: "105px",
-    border: "1px dashed #708099",
+    border: "1px dashed var(--color-text-secondary)",
     borderRadius: "8px",
     textAlign: "center",
     cursor: "pointer"

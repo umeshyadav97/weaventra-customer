@@ -24,7 +24,7 @@ const useStyles = makeStyles((theme) => ({
   column: {
     display: "grid",
     gridTemplateColumns: "1fr 1fr 1fr",
-    borderBottom: "1px solid #DFE7F5",
+    borderBottom: "1px solid var(--color-border)",
     padding: "24px 26px"
   },
   last_column: {

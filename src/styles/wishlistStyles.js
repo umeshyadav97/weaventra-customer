@@ -18,7 +18,7 @@ export const useStyles = () => {
       fontFamily: "Inter Regular",
       fontSize: "24px",
       fontWeight: "400",
-      color: "#a4b3cc"
+      color: "var(--color-text-muted)"
     },
     empty_wishlist: {
       height: "498px",

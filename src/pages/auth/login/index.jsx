@@ -1,12 +1,10 @@
 import useLoginController from "@local/controllers/auth-controllers/login.controller"
 import { LoginValidator } from "@local/helpers/validators/login"
 import { Visibility, VisibilityOff } from "@mui/icons-material"
-import LockOpenIcon from "@mui/icons-material/LockOpen"
 import { LoadingButton } from "@mui/lab"
 import {
   Box,
   Button,
-  Divider,
   Grid,
   IconButton,
   InputAdornment,
@@ -28,115 +26,135 @@ const Login = () => {
   const navigate = useRouter()
 
   return (
-    <React.Fragment>
-      <Grid container direction="row" justifyContent="flex-end" alignItems="center" mt={2}>
-        <Grid item mr={2}>
-          <span>Are you a new member?</span>
-        </Grid>
-        <Grid item mr={2}>
-          <Button onClick={navigateToSignUp} variant="outlined" secondary>
-            Sign Up
+    <Box sx={styles.authCard}>
+      <Box
+        sx={{
+          display: "flex",
+          flexDirection: { xs: "column", sm: "row" },
+          alignItems: "center",
+          justifyContent: "space-between",
+          gap: { xs: 1.5, sm: 1 },
+          mb: { xs: 3.5, sm: 4.5 }
+        }}>
+        <Typography sx={styles.authEyebrow}>Your account</Typography>
+        <Box sx={{ display: "flex", alignItems: "center", gap: { xs: 0.5, sm: 1 } }}>
+          <Typography sx={{ color: "var(--color-text-secondary)", fontSize: ".84rem" }}>
+            New here?
+          </Typography>
+          <Button onClick={navigateToSignUp} variant="outlined" sx={styles.authSwitch}>
+            Create account
           </Button>
-        </Grid>
-      </Grid>
-      <Box sx={styles.container}>
-        <Typography align="left" variant="h3">
-          Log In
-        </Typography>
-        <Typography sx={styles.topLabel} variant="subtitle">
-          Enter Your Credentials
-        </Typography>
-        <Grid sx={styles.form} container spacing={2}>
-          <Divider />
-          <Formik
-            validateOnMount
-            initialValues={LoginValidator.initialValues}
-            validationSchema={LoginValidator.validationSchema}
-            onSubmit={userLogin}>
-            {({ isValid, handleSubmit, values, handleChange, handleBlur, touched, errors }) => (
-              <React.Fragment>
-                <Grid item xs={12}>
-                  <InputLabel sx={styles.label} htmlFor="email">
-                    Email ID*
-                  </InputLabel>
-                  <TextField
-                    size="small"
-                    sx={styles.formField}
-                    placeholder="Enter Your Email"
-                    name="email"
-                    inputProps={{ style: { fontSize: 14, padding: 14 } }}
-                    InputLabelProps={{ style: { fontSize: 14 } }}
-                    value={values.email}
-                    variant="outlined"
-                    onChange={handleChange}
-                    onBlur={handleBlur}
-                    helperText={touched.email ? errors.email : ""}
-                    error={touched.email && Boolean(errors.email)}
-                    type="email"
-                    fullWidth
-                    margin="normal"
-                  />
-                </Grid>
-
-                <Grid item xs={12}>
-                  <InputLabel sx={styles.label} htmlFor="password">
-                    Password*
-                  </InputLabel>
-                  <TextField
-                    size="medium"
-                    sx={styles.textField1}
-                    placeholder="Enter Your Password"
-                    name="password"
-                    value={values.password}
-                    inputProps={{ style: { fontSize: 14, padding: 14 } }}
-                    InputLabelProps={{ style: { fontSize: 14 } }}
-                    variant="outlined"
-                    onBlur={handleBlur}
-                    helperText={touched.password ? errors.password : ""}
-                    error={touched.password && Boolean(errors.password)}
-                    onChange={handleChange}
-                    type={showPassword ? "text" : "password"}
-                    InputProps={{
-                      endAdornment: (
-                        <InputAdornment position="end">
-                          <IconButton
-                            aria-label="toggle password visibility"
-                            onClick={togglePasswordVisibility}>
-                            {showPassword ? <Visibility /> : <VisibilityOff />}
-                          </IconButton>
-                        </InputAdornment>
-                      )
-                    }}
-                    fullWidth
-                    margin="normal"
-                  />
-                </Grid>
-                <Typography
-                  onClick={() => navigate.push("/auth/forgot-password")}
-                  sx={styles.forgotPassword}
-                  variant="p2">
-                  Forgot Password?
-                </Typography>
-                <Grid sx={styles.buttonContainer} item xs={12}>
-                  <LoadingButton
-                    type="submit"
-                    disabled={!isValid || showLoader}
-                    variant="contained"
-                    sx={styles.submitBtn}
-                    size="large"
-                    onClick={handleSubmit}
-                    loading={showLoader}
-                    loadingPosition="start"
-                    startIcon={<LockOpenIcon />}>
-                    Log In
-                  </LoadingButton>
-                </Grid>
-              </React.Fragment>
-            )}
-          </Formik>
-        </Grid>
+        </Box>
       </Box>
-    </React.Fragment>
+
+      <Typography component="h1" sx={styles.authHeading}>
+        Welcome back
+      </Typography>
+      <Typography sx={styles.authSubtitle}>
+        Sign in to continue to your Weaventra Market account.
+      </Typography>
+
+      <Formik
+        validateOnMount
+        initialValues={LoginValidator.initialValues}
+        validationSchema={LoginValidator.validationSchema}
+        onSubmit={userLogin}>
+        {({ isValid, handleSubmit, values, handleChange, handleBlur, touched, errors }) => (
+          <Grid container spacing={2.5} sx={{ mt: 2, width: "100%", mx: 0 }}>
+            <Grid item xs={12}>
+              <InputLabel sx={styles.authLabel} htmlFor="email">
+                Email address
+              </InputLabel>
+              <TextField
+                size="small"
+                sx={styles.authInput}
+                placeholder="you@example.com"
+                id="email"
+                name="email"
+                inputProps={{ style: { fontSize: 15, padding: 15 } }}
+                value={values.email}
+                variant="outlined"
+                onChange={handleChange}
+                onBlur={handleBlur}
+                helperText={touched.email ? errors.email : ""}
+                error={touched.email && Boolean(errors.email)}
+                type="email"
+                fullWidth
+                margin="none"
+              />
+            </Grid>
+
+            <Grid item xs={12}>
+              <InputLabel sx={styles.authLabel} htmlFor="password">
+                Password
+              </InputLabel>
+              <TextField
+                size="small"
+                sx={styles.authInput}
+                placeholder="Enter your password"
+                id="password"
+                name="password"
+                value={values.password}
+                inputProps={{ style: { fontSize: 15, padding: 15 } }}
+                variant="outlined"
+                onBlur={handleBlur}
+                helperText={touched.password ? errors.password : ""}
+                error={touched.password && Boolean(errors.password)}
+                onChange={handleChange}
+                type={showPassword ? "text" : "password"}
+                InputProps={{
+                  endAdornment: (
+                    <InputAdornment position="end">
+                      <IconButton
+                        aria-label="toggle password visibility"
+                        onClick={togglePasswordVisibility}>
+                        {showPassword ? <Visibility /> : <VisibilityOff />}
+                      </IconButton>
+                    </InputAdornment>
+                  )
+                }}
+                fullWidth
+                margin="none"
+              />
+            </Grid>
+
+            <Grid item xs={12} sx={{ display: "flex", justifyContent: "flex-end", mt: -1 }}>
+              <Button
+                onClick={() => navigate.push("/auth/forgot-password")}
+                variant="text"
+                sx={{ color: "var(--color-secondary)", fontSize: ".88rem", fontWeight: 650 }}>
+                Forgot password?
+              </Button>
+            </Grid>
+
+            <Grid item xs={12} sx={{ mt: -1 }}>
+              <LoadingButton
+                type="submit"
+                disabled={!isValid || showLoader}
+                variant="contained"
+                sx={styles.authSubmit}
+                size="large"
+                onClick={handleSubmit}
+                loading={showLoader}>
+                Sign in
+              </LoadingButton>
+            </Grid>
+          </Grid>
+        )}
+      </Formik>
+
+      <Typography
+        sx={{
+          mt: 3.5,
+          pt: 2.5,
+          borderTop: "1px solid var(--color-border)",
+          color: "var(--color-text-muted)",
+          fontSize: ".8rem",
+          textAlign: "center"
+        }}>
+        Secure access to your Weaventra Market account
+      </Typography>
+    </Box>
   )
 }
 

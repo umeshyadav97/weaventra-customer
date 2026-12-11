@@ -238,7 +238,7 @@ const styles2 = (theme) => ({
     position: "absolute",
     right: window.innerWidth > 320 ? "0px" : "-10px",
     top: theme.spacing(2),
-    color: "#242424"
+    color: "var(--color-text-primary)"
   },
   title: {
     fontFamily: "Inter Regular",
@@ -257,7 +257,7 @@ const DialogTitle = withStyles(styles2)((props) => {
       </Typography>
 
       <IconButton aria-label="close" className={classes.closeButton} onClick={onClose}>
-        <Close htmlColor="#242424" fontSize="large" />
+        <Close htmlColor="var(--color-text-primary)" fontSize="large" />
       </IconButton>
     </MuiDialogTitle>
   )

@@ -27,7 +27,7 @@ const ChipButton = ({
     }}
     className="c1 cursor-pointer"
     onClick={onClick}>
-    <span style={{ color: textColor ? textColor : "#242424" }}>{label}</span>
+    <span style={{ color: textColor ? textColor : "var(--color-text-primary)" }}>{label}</span>
   </div>
 )
 

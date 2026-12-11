@@ -254,7 +254,7 @@ const BorderLinearProgress = withStyles(() => ({
     borderRadius: 4
   },
   colorPrimary: {
-    backgroundColor: "#DFE7F5"
+    backgroundColor: "var(--color-border)"
   },
   bar: {
     borderRadius: 4,

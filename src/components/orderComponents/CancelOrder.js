@@ -62,7 +62,7 @@ const useStyles = makeStyles((theme) => ({
     marginTop: 20
   },
   subTitle: {
-    color: "#708099",
+    color: "var(--color-text-secondary)",
     fontFamily: "Inter Regular",
     fontSize: 16,
     padding: "0px 20px"

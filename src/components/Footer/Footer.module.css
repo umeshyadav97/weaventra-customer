@@ -1,90 +1,13 @@
-.footer_main {
-  background-color: #242424;
-  padding: 60px 80px 40px 80px;
-  margin-top: auto;
-  position: absolute;
-  /* bottom: 0px; */
-}
-
-@media only screen and (max-width: 960px) {
-  .footer_main {
-    padding: 60px 40px 40px 40px;
-  }
-}
-
-.footer_top {
-  padding-bottom: 20px;
-  border-bottom: 1px solid #a4b3cc;
-  max-width: 1280px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-@media only screen and (max-width: 960px) {
-  .footer_top {
-    padding-bottom: 20px;
-  }
-}
-
-.footer_bottom {
-  margin-top: 32px;
-  max-width: 1280px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.footer_header {
-  font-family: "Inter SemiBold";
-  color: #ffffff;
-  font-size: 18px;
-  margin-bottom: 25px;
-}
-
-.static_content_font {
-  font-family: "Inter Regular";
-  color: #a4b3cc;
-  font-size: 18px;
-}
-
-.links {
-  font-family: "Inter Regular" !important;
-  color: #a4b3cc;
-  font-size: 14px !important;
-  cursor: pointer;
-}
-.links a {
-  text-decoration: none;
-  color: #a4b3cc;
-}
-
-@media only screen and (min-width: 960px) {
-  .bottom_link div {
-    display: flex;
-    justify-content: flex-end;
-  }
-}
-
-.margin0 {
-  margin-top: 0;
-}
-
-@media only screen and (max-width: 960px) {
-  .margin0 {
-    margin-top: 5px;
-  }
-}
-
-.store_box {
-  margin-bottom: 36px;
-}
-
-.store {
-  margin-right: 16px;
-}
-
-.social {
-  width: 40px;
-  height: 40px;
-  cursor: pointer;
-  margin-right: 24px;
-}
+.footer_main { width: 100%; background: var(--color-primary); color: #fff; padding: 48px max(24px, calc((100vw - 1280px) / 2)) 28px; margin-top: auto; position: relative; }
+.footer_top { padding-bottom: 24px; border-bottom: 1px solid rgba(255,255,255,.2); max-width: 1280px; margin: 0 auto; }
+.footer_bottom { margin: 24px auto 0; max-width: 1280px; }
+.footer_header { font-family: "Inter SemiBold"; color: #fff; font-size: 17px; margin-bottom: 20px; }
+.static_content_font { display: block; font-family: "Inter Regular"; color: rgba(255,255,255,.72); font-size: 15px; }
+.links { font-family: "Inter Regular" !important; color: rgba(255,255,255,.78); font-size: 14px !important; cursor: pointer; }
+.links a { text-decoration: none; color: inherit; }
+@media only screen and (min-width: 960px) { .bottom_link div { display: flex; justify-content: flex-end; } }
+.margin0 { margin-top: 0; }
+.store_box { margin-bottom: 32px; }
+.store { margin-right: 16px; }
+.social { width: 40px; height: 40px; cursor: pointer; margin-right: 24px; }
+@media only screen and (max-width: 960px) { .footer_main { padding: 40px 24px 24px; } .footer_top { padding-bottom: 20px; } .margin0 { margin-top: 5px; } }

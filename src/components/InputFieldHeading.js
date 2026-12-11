@@ -4,7 +4,7 @@ import React from "react"
 
 const useStyles = makeStyles(() => ({
   Label: {
-    color: "#242424",
+    color: "var(--color-text-primary)",
     fontFamily: "Inter",
     fontSize: "14px",
     marginBottom: "6px",

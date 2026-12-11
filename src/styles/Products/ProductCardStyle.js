@@ -12,7 +12,7 @@ export const useStyles = makeStyles({
     width: "100%",
     aspectRatio: "1 / 1",
     overflow: "hidden",
-    border: "1px solid #DFE7F5",
+    border: "1px solid var(--color-border)",
     borderRadius: 8,
     backgroundColor: "#fff"
   },
@@ -31,14 +31,14 @@ export const useStyles = makeStyles({
     marginBottom: "40px"
   },
   SubHeading: {
-    color: "#242424",
+    color: "var(--color-text-primary)",
     fontSize: "16px",
     fontWeight: 500,
     letterSpacing: 0,
     lineHeight: "24px"
   },
   NoReviewAddedBody: {
-    color: "#708099",
+    color: "var(--color-text-secondary)",
     fontSize: "14px",
     fontWeight: 500,
     letterSpacing: 0,

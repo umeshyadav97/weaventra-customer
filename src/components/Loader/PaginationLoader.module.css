@@ -14,7 +14,7 @@
 .loader .dot {
   width: 10px;
   height: 10px;
-  background: #fc68a2;
+  background: var(--color-primary);
   border-radius: 50%;
   position: absolute;
   top: calc(50% - 5px);
